@@ -1,0 +1,165 @@
+{
+  "id": 1,
+  "name": "Coffee Hub",
+  "city": { "id": 101, "name": "Kyiv" },
+  "address": "123 Main Street, Kyiv",
+  "phone": "+380 44 123 4567",
+  "website": "https://coffeehub.com/",
+  "instagram": "https://instagram.com/coffeehub",
+  "description": "A cozy place for work and meetings, with great coffee and vegan options.",
+  "seats": 50,
+  "opening_hours": [
+    {
+      "id": 1,
+      "weekday": 1,
+      "cafe_id": 1,
+      "open_time": "08:00:00.000Z",
+      "close_time": "22:00:00.000Z",
+      "is_open": true,
+      "tables": [
+        {
+          "id": 1,
+          "name": "Table 1",
+          "seats": 4,
+          "availability": [
+            {
+              "year": 2026,
+              "month": 3,
+              "day": 1,
+              "start_time": "08:00",
+              "end_time": "09:00",
+              "is_available": true
+            },
+            {
+              "year": 2026,
+              "month": 3,
+              "day": 1,
+              "start_time": "09:00",
+              "end_time": "10:00",
+              "is_available": false
+            },
+            {
+              "year": 2026,
+              "month": 3,
+              "day": 1,
+              "start_time": "10:00",
+              "end_time": "11:00",
+              "is_available": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Table 2",
+          "seats": 2,
+          "availability": [
+            {
+              "year": 2026,
+              "month": 3,
+              "day": 1,
+              "start_time": "08:00",
+              "end_time": "09:00",
+              "is_available": false
+            },
+            {
+              "year": 2026,
+              "month": 3,
+              "day": 1,
+              "start_time": "09:00",
+              "end_time": "10:00",
+              "is_available": true
+            },
+            {
+              "year": 2026,
+              "month": 3,
+              "day": 1,
+              "start_time": "10:00",
+              "end_time": "11:00",
+              "is_available": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "amenities": ["Laptop Friendly", "Power Outlets", "Pet Friendly"],
+  "workspaces": ["Laptop Friendly", "Quiet Environment"],
+  "menu_food_options": ["Vegan Options", "Gluten-Free"],
+  "status": ["Table Booking"],
+  "menus": [
+    {
+      "id": 1,
+      "name": "Breakfast Menu",
+      "cafe_id": 1,
+      "cafe": { "id": 1, "name": "Coffee Hub" },
+      "items": [
+        {
+          "id": 1,
+          "name": "Vegan Pancakes",
+          "price": 120,
+          "menu_id": 1,
+          "menu": { "id": 1, "name": "Breakfast Menu" }
+        },
+        {
+          "id": 2,
+          "name": "Cappuccino",
+          "price": 50,
+          "menu_id": 1,
+          "menu": { "id": 1, "name": "Breakfast Menu" }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Lunch Menu",
+      "cafe_id": 1,
+      "cafe": { "id": 1, "name": "Coffee Hub" },
+      "items": [
+        {
+          "id": 3,
+          "name": "Vegan Salad",
+          "price": 90,
+          "menu_id": 2,
+          "menu": { "id": 2, "name": "Lunch Menu" }
+        },
+        {
+          "id": 4,
+          "name": "Espresso",
+          "price": 40,
+          "menu_id": 2,
+          "menu": { "id": 2, "name": "Lunch Menu" }
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "cafe_id": 1,
+      "user_id": 101,
+      "review": "Great atmosphere and excellent coffee!",
+      "created_at": "2026-03-01T11:54:21.693Z"
+    },
+    {
+      "id": 2,
+      "cafe_id": 1,
+      "user_id": 102,
+      "review": "Loved the vegan options and quiet environment.",
+      "created_at": "2026-03-02T10:00:00.000Z"
+    }
+  ],
+  "ratings": [
+    {
+      "cafe_id": 1,
+      "user_id": 101,
+      "rating": 5,
+      "created_at": "2026-03-01T11:54:21.693Z"
+    },
+    {
+      "cafe_id": 1,
+      "user_id": 102,
+      "rating": 4,
+      "created_at": "2026-03-02T10:00:00.000Z"
+    }
+  ]
+}

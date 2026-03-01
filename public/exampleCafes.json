@@ -1,0 +1,2033 @@
+{
+  "cafes": [
+    {
+      "id": 1,
+      "name": "Coffee Hub",
+      "address": "123 Main Street, Kyiv",
+      "opening_hours": [
+        {
+          "id": 1,
+          "weekday": 1,
+          "cafe_id": 1,
+          "open_time": "08:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 2,
+          "weekday": 2,
+          "cafe_id": 1,
+          "open_time": "08:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 3,
+          "weekday": 3,
+          "cafe_id": 1,
+          "open_time": "08:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 4,
+          "weekday": 4,
+          "cafe_id": 1,
+          "open_time": "08:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 5,
+          "weekday": 5,
+          "cafe_id": 1,
+          "open_time": "08:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 6,
+          "weekday": 6,
+          "cafe_id": 1,
+          "open_time": "09:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 7,
+          "weekday": 7,
+          "cafe_id": 1,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Laptop Friendly", "Power Outlets", "Pet Friendly"],
+      "workspaces": ["Laptop Friendly", "Quiet Environment"],
+      "menu_food_options": ["Vegan Options", "Gluten-Free"],
+      "status": ["Table Booking"]
+    },
+    {
+      "id": 2,
+      "name": "Tea & Talk",
+      "address": "45 Green Avenue, Lviv",
+      "opening_hours": [
+        {
+          "id": 8,
+          "weekday": 1,
+          "cafe_id": 2,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 9,
+          "weekday": 2,
+          "cafe_id": 2,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 10,
+          "weekday": 3,
+          "cafe_id": 2,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 11,
+          "weekday": 4,
+          "cafe_id": 2,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 12,
+          "weekday": 5,
+          "cafe_id": 2,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 13,
+          "weekday": 6,
+          "cafe_id": 2,
+          "open_time": "10:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 14,
+          "weekday": 7,
+          "cafe_id": 2,
+          "open_time": "10:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Outdoor Seating", "Kids Friendly"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["All-Day Breakfast"],
+      "status": ["Open Now", "Takeaway"]
+    },
+
+    {
+      "id": 3,
+      "name": "Brew & Bytes",
+      "address": "78 IT Park Road, Odessa",
+      "opening_hours": [
+        {
+          "id": 15,
+          "weekday": 1,
+          "cafe_id": 3,
+          "open_time": "07:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 16,
+          "weekday": 2,
+          "cafe_id": 3,
+          "open_time": "07:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 17,
+          "weekday": 3,
+          "cafe_id": 3,
+          "open_time": "07:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 18,
+          "weekday": 4,
+          "cafe_id": 3,
+          "open_time": "07:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 19,
+          "weekday": 5,
+          "cafe_id": 3,
+          "open_time": "07:30:00.000Z",
+          "close_time": "21:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 20,
+          "weekday": 6,
+          "cafe_id": 3,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 21,
+          "weekday": 7,
+          "cafe_id": 3,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Laptop Friendly", "Power Outlets"],
+      "workspaces": ["Call Zone"],
+      "menu_food_options": ["Vegan Options"],
+      "status": ["Open Now", "Table Booking"]
+    },
+
+    {
+      "id": 4,
+      "name": "Morning Roast",
+      "address": "12 Sunrise Blvd, Dnipro",
+      "opening_hours": [
+        {
+          "id": 22,
+          "weekday": 1,
+          "cafe_id": 4,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 23,
+          "weekday": 2,
+          "cafe_id": 4,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 24,
+          "weekday": 3,
+          "cafe_id": 4,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 25,
+          "weekday": 4,
+          "cafe_id": 4,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 26,
+          "weekday": 5,
+          "cafe_id": 4,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 27,
+          "weekday": 6,
+          "cafe_id": 4,
+          "open_time": "09:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 28,
+          "weekday": 7,
+          "cafe_id": 4,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Outdoor Seating"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["Gluten-Free"],
+      "status": ["Takeaway"]
+    },
+    {
+      "id": 5,
+      "name": "Urban Grind",
+      "address": "101 Central Square, Kharkiv",
+      "opening_hours": [
+        {
+          "id": 29,
+          "weekday": 1,
+          "cafe_id": 5,
+          "open_time": "10:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 30,
+          "weekday": 2,
+          "cafe_id": 5,
+          "open_time": "10:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 31,
+          "weekday": 3,
+          "cafe_id": 5,
+          "open_time": "10:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 32,
+          "weekday": 4,
+          "cafe_id": 5,
+          "open_time": "10:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 33,
+          "weekday": 5,
+          "cafe_id": 5,
+          "open_time": "10:00:00.000Z",
+          "close_time": "00:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 34,
+          "weekday": 6,
+          "cafe_id": 5,
+          "open_time": "11:00:00.000Z",
+          "close_time": "00:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 35,
+          "weekday": 7,
+          "cafe_id": 5,
+          "open_time": "11:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Power Outlets", "Wheelchair Accessible"],
+      "workspaces": ["Laptop Friendly", "Call Zone"],
+      "menu_food_options": ["Vegan Options", "Sugar-Free"],
+      "status": ["Open Now", "Table Booking", "Takeaway"]
+    },
+
+    {
+      "id": 6,
+      "name": "Bean & Chill",
+      "address": "5 Riverside Street, Ternopil",
+      "opening_hours": [
+        {
+          "id": 36,
+          "weekday": 1,
+          "cafe_id": 6,
+          "open_time": "07:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 37,
+          "weekday": 2,
+          "cafe_id": 6,
+          "open_time": "07:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 38,
+          "weekday": 3,
+          "cafe_id": 6,
+          "open_time": "07:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 39,
+          "weekday": 4,
+          "cafe_id": 6,
+          "open_time": "07:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 40,
+          "weekday": 5,
+          "cafe_id": 6,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 41,
+          "weekday": 6,
+          "cafe_id": 6,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        },
+        {
+          "id": 42,
+          "weekday": 7,
+          "cafe_id": 6,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Quiet Environment", "Outdoor Seating"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["Gluten-Free"],
+      "status": ["Open Now"]
+    },
+    {
+      "id": 7,
+      "name": "Roast Republic",
+      "address": "22 Freedom Street, Kyiv",
+      "opening_hours": [
+        {
+          "id": 43,
+          "weekday": 1,
+          "cafe_id": 7,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 44,
+          "weekday": 2,
+          "cafe_id": 7,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 45,
+          "weekday": 3,
+          "cafe_id": 7,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 46,
+          "weekday": 4,
+          "cafe_id": 7,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 47,
+          "weekday": 5,
+          "cafe_id": 7,
+          "open_time": "08:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 48,
+          "weekday": 6,
+          "cafe_id": 7,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 49,
+          "weekday": 7,
+          "cafe_id": 7,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Laptop Friendly", "Pet Friendly"],
+      "workspaces": ["Laptop Friendly", "Call Zone"],
+      "menu_food_options": ["Vegan Options"],
+      "status": ["Open Now"]
+    },
+
+    {
+      "id": 8,
+      "name": "Steam & Beans",
+      "address": "90 Market Road, Lviv",
+      "opening_hours": [
+        {
+          "id": 50,
+          "weekday": 1,
+          "cafe_id": 8,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 51,
+          "weekday": 2,
+          "cafe_id": 8,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 52,
+          "weekday": 3,
+          "cafe_id": 8,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 53,
+          "weekday": 4,
+          "cafe_id": 8,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 54,
+          "weekday": 5,
+          "cafe_id": 8,
+          "open_time": "09:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 55,
+          "weekday": 6,
+          "cafe_id": 8,
+          "open_time": "10:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 56,
+          "weekday": 7,
+          "cafe_id": 8,
+          "open_time": "10:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Quiet Environment", "Outdoor Seating"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["Sugar-Free", "All-Day Breakfast"],
+      "status": ["Open Now", "Takeaway"]
+    },
+
+    {
+      "id": 9,
+      "name": "Code & Coffee",
+      "address": "3 Startup Lane, Odessa",
+      "opening_hours": [
+        {
+          "id": 57,
+          "weekday": 1,
+          "cafe_id": 9,
+          "open_time": "07:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 58,
+          "weekday": 2,
+          "cafe_id": 9,
+          "open_time": "07:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 59,
+          "weekday": 3,
+          "cafe_id": 9,
+          "open_time": "07:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 60,
+          "weekday": 4,
+          "cafe_id": 9,
+          "open_time": "07:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 61,
+          "weekday": 5,
+          "cafe_id": 9,
+          "open_time": "07:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 62,
+          "weekday": 6,
+          "cafe_id": 9,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 63,
+          "weekday": 7,
+          "cafe_id": 9,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Laptop Friendly", "Power Outlets"],
+      "workspaces": ["Laptop Friendly", "Call Zone"],
+      "menu_food_options": ["Vegan Options"],
+      "status": ["Open Now", "Table Booking"]
+    },
+
+    {
+      "id": 10,
+      "name": "Sunny Side Cafe",
+      "address": "14 River Park, Dnipro",
+      "opening_hours": [
+        {
+          "id": 64,
+          "weekday": 1,
+          "cafe_id": 10,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 65,
+          "weekday": 2,
+          "cafe_id": 10,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 66,
+          "weekday": 3,
+          "cafe_id": 10,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 67,
+          "weekday": 4,
+          "cafe_id": 10,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 68,
+          "weekday": 5,
+          "cafe_id": 10,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 69,
+          "weekday": 6,
+          "cafe_id": 10,
+          "open_time": "09:00:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 70,
+          "weekday": 7,
+          "cafe_id": 10,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Kids Friendly", "Outdoor Seating"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["Gluten-Free"],
+      "status": ["Takeaway"]
+    },
+
+    {
+      "id": 11,
+      "name": "Midnight Brew",
+      "address": "77 Night Avenue, Kharkiv",
+      "opening_hours": [
+        {
+          "id": 71,
+          "weekday": 1,
+          "cafe_id": 11,
+          "open_time": "16:00:00.000Z",
+          "close_time": "02:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 72,
+          "weekday": 2,
+          "cafe_id": 11,
+          "open_time": "16:00:00.000Z",
+          "close_time": "02:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 73,
+          "weekday": 3,
+          "cafe_id": 11,
+          "open_time": "16:00:00.000Z",
+          "close_time": "02:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 74,
+          "weekday": 4,
+          "cafe_id": 11,
+          "open_time": "16:00:00.000Z",
+          "close_time": "02:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 75,
+          "weekday": 5,
+          "cafe_id": 11,
+          "open_time": "16:00:00.000Z",
+          "close_time": "03:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 76,
+          "weekday": 6,
+          "cafe_id": 11,
+          "open_time": "16:00:00.000Z",
+          "close_time": "03:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 77,
+          "weekday": 7,
+          "cafe_id": 11,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Quiet Environment", "Pet Friendly"],
+      "workspaces": ["Call Zone"],
+      "menu_food_options": ["Sugar-Free"],
+      "status": ["Open Now"]
+    },
+
+    {
+      "id": 12,
+      "name": "Green Cup",
+      "address": "8 Forest Street, Ivano-Frankivsk",
+      "opening_hours": [
+        {
+          "id": 78,
+          "weekday": 1,
+          "cafe_id": 12,
+          "open_time": "07:30:00.000Z",
+          "close_time": "18:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 79,
+          "weekday": 2,
+          "cafe_id": 12,
+          "open_time": "07:30:00.000Z",
+          "close_time": "18:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 80,
+          "weekday": 3,
+          "cafe_id": 12,
+          "open_time": "07:30:00.000Z",
+          "close_time": "18:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 81,
+          "weekday": 4,
+          "cafe_id": 12,
+          "open_time": "07:30:00.000Z",
+          "close_time": "18:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 82,
+          "weekday": 5,
+          "cafe_id": 12,
+          "open_time": "07:30:00.000Z",
+          "close_time": "19:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 83,
+          "weekday": 6,
+          "cafe_id": 12,
+          "open_time": "08:00:00.000Z",
+          "close_time": "19:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 84,
+          "weekday": 7,
+          "cafe_id": 12,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Outdoor Seating", "Wheelchair Accessible"],
+      "workspaces": ["Laptop Friendly", "Quiet Environment"],
+      "menu_food_options": ["All-Day Breakfast"],
+      "status": ["Open Now", "Takeaway"]
+    },
+    {
+      "id": 13,
+      "name": "Loft Coffee",
+      "address": "33 Art Street, Kyiv",
+      "opening_hours": [
+        {
+          "id": 85,
+          "weekday": 1,
+          "cafe_id": 13,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 86,
+          "weekday": 2,
+          "cafe_id": 13,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 87,
+          "weekday": 3,
+          "cafe_id": 13,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 88,
+          "weekday": 4,
+          "cafe_id": 13,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 89,
+          "weekday": 5,
+          "cafe_id": 13,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 90,
+          "weekday": 6,
+          "cafe_id": 13,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 91,
+          "weekday": 7,
+          "cafe_id": 13,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Laptop Friendly", "Quiet Environment"],
+      "workspaces": ["Laptop Friendly"],
+      "menu_food_options": ["Vegan Options", "Sugar-Free"],
+      "status": ["Open Now"]
+    },
+
+    {
+      "id": 14,
+      "name": "City Brew",
+      "address": "19 Downtown Ave, Lviv",
+      "opening_hours": [
+        {
+          "id": 92,
+          "weekday": 1,
+          "cafe_id": 14,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 93,
+          "weekday": 2,
+          "cafe_id": 14,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 94,
+          "weekday": 3,
+          "cafe_id": 14,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 95,
+          "weekday": 4,
+          "cafe_id": 14,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 96,
+          "weekday": 5,
+          "cafe_id": 14,
+          "open_time": "09:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 97,
+          "weekday": 6,
+          "cafe_id": 14,
+          "open_time": "10:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 98,
+          "weekday": 7,
+          "cafe_id": 14,
+          "open_time": "10:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Outdoor Seating", "Kids Friendly"],
+      "workspaces": ["Quiet Environment", "Call Zone"],
+      "menu_food_options": ["All-Day Breakfast"],
+      "status": ["Open Now", "Takeaway"]
+    },
+
+    {
+      "id": 15,
+      "name": "Tech Espresso",
+      "address": "5 Innovation Blvd, Odessa",
+      "opening_hours": [
+        {
+          "id": 99,
+          "weekday": 1,
+          "cafe_id": 15,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 100,
+          "weekday": 2,
+          "cafe_id": 15,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 101,
+          "weekday": 3,
+          "cafe_id": 15,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 102,
+          "weekday": 4,
+          "cafe_id": 15,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 103,
+          "weekday": 5,
+          "cafe_id": 15,
+          "open_time": "07:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 104,
+          "weekday": 6,
+          "cafe_id": 15,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        },
+        {
+          "id": 105,
+          "weekday": 7,
+          "cafe_id": 15,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Laptop Friendly", "Power Outlets"],
+      "workspaces": ["Laptop Friendly", "Quiet Environment"],
+      "menu_food_options": ["Vegan Options"],
+      "status": ["Open Now"]
+    },
+
+    {
+      "id": 16,
+      "name": "Riverside Beans",
+      "address": "44 River Road, Dnipro",
+      "opening_hours": [
+        {
+          "id": 106,
+          "weekday": 1,
+          "cafe_id": 16,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 107,
+          "weekday": 2,
+          "cafe_id": 16,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 108,
+          "weekday": 3,
+          "cafe_id": 16,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 109,
+          "weekday": 4,
+          "cafe_id": 16,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 110,
+          "weekday": 5,
+          "cafe_id": 16,
+          "open_time": "08:30:00.000Z",
+          "close_time": "21:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 111,
+          "weekday": 6,
+          "cafe_id": 16,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 112,
+          "weekday": 7,
+          "cafe_id": 16,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Outdoor Seating"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["Gluten-Free"],
+      "status": ["Takeaway"]
+    },
+
+    {
+      "id": 17,
+      "name": "Night Owl Cafe",
+      "address": "88 Central Ave, Kharkiv",
+      "opening_hours": [
+        {
+          "id": 113,
+          "weekday": 1,
+          "cafe_id": 17,
+          "open_time": "18:00:00.000Z",
+          "close_time": "02:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 114,
+          "weekday": 2,
+          "cafe_id": 17,
+          "open_time": "18:00:00.000Z",
+          "close_time": "02:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 115,
+          "weekday": 3,
+          "cafe_id": 17,
+          "open_time": "18:00:00.000Z",
+          "close_time": "02:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 116,
+          "weekday": 4,
+          "cafe_id": 17,
+          "open_time": "18:00:00.000Z",
+          "close_time": "02:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 117,
+          "weekday": 5,
+          "cafe_id": 17,
+          "open_time": "18:00:00.000Z",
+          "close_time": "03:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 118,
+          "weekday": 6,
+          "cafe_id": 17,
+          "open_time": "18:00:00.000Z",
+          "close_time": "03:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 119,
+          "weekday": 7,
+          "cafe_id": 17,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Pet Friendly"],
+      "workspaces": ["Call Zone"],
+      "menu_food_options": ["Sugar-Free"],
+      "status": ["Open Now"]
+    },
+
+    {
+      "id": 18,
+      "name": "Mountain Roast",
+      "address": "7 Hill Street, Uzhhorod",
+      "opening_hours": [
+        {
+          "id": 120,
+          "weekday": 1,
+          "cafe_id": 18,
+          "open_time": "08:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 121,
+          "weekday": 2,
+          "cafe_id": 18,
+          "open_time": "08:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 122,
+          "weekday": 3,
+          "cafe_id": 18,
+          "open_time": "08:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 123,
+          "weekday": 4,
+          "cafe_id": 18,
+          "open_time": "08:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 124,
+          "weekday": 5,
+          "cafe_id": 18,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 125,
+          "weekday": 6,
+          "cafe_id": 18,
+          "open_time": "09:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 126,
+          "weekday": 7,
+          "cafe_id": 18,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Outdoor Seating"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["All-Day Breakfast"],
+      "status": ["Open Now"]
+    },
+
+    {
+      "id": 19,
+      "name": "Central Perk UA",
+      "address": "12 Freedom Square, Poltava",
+      "opening_hours": [
+        {
+          "id": 127,
+          "weekday": 1,
+          "cafe_id": 19,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 128,
+          "weekday": 2,
+          "cafe_id": 19,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 129,
+          "weekday": 3,
+          "cafe_id": 19,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 130,
+          "weekday": 4,
+          "cafe_id": 19,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 131,
+          "weekday": 5,
+          "cafe_id": 19,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 132,
+          "weekday": 6,
+          "cafe_id": 19,
+          "open_time": "10:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 133,
+          "weekday": 7,
+          "cafe_id": 19,
+          "open_time": "10:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Kids Friendly", "Power Outlets"],
+      "workspaces": ["Laptop Friendly"],
+      "menu_food_options": ["Vegan Options"],
+      "status": ["Open Now", "Takeaway"]
+    },
+
+    {
+      "id": 20,
+      "name": "Sunset Beans",
+      "address": "5 Coastline Ave, Mykolaiv",
+      "opening_hours": [
+        {
+          "id": 134,
+          "weekday": 1,
+          "cafe_id": 20,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 135,
+          "weekday": 2,
+          "cafe_id": 20,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 136,
+          "weekday": 3,
+          "cafe_id": 20,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 137,
+          "weekday": 4,
+          "cafe_id": 20,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 138,
+          "weekday": 5,
+          "cafe_id": 20,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 139,
+          "weekday": 6,
+          "cafe_id": 20,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 140,
+          "weekday": 7,
+          "cafe_id": 20,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Pet Friendly"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["Gluten-Free"],
+      "status": ["Open Now"]
+    },
+    {
+      "id": 21,
+      "name": "Aurora Coffee",
+      "address": "15 Sky Street, Kyiv",
+      "opening_hours": [
+        {
+          "id": 141,
+          "weekday": 1,
+          "cafe_id": 21,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 142,
+          "weekday": 2,
+          "cafe_id": 21,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 143,
+          "weekday": 3,
+          "cafe_id": 21,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 144,
+          "weekday": 4,
+          "cafe_id": 21,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 145,
+          "weekday": 5,
+          "cafe_id": 21,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 146,
+          "weekday": 6,
+          "cafe_id": 21,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 147,
+          "weekday": 7,
+          "cafe_id": 21,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Laptop Friendly", "Outdoor Seating"],
+      "workspaces": ["Laptop Friendly", "Quiet Environment"],
+      "menu_food_options": ["Vegan Options"],
+      "status": ["Open Now"]
+    },
+    {
+      "id": 22,
+      "name": "Brick House Cafe",
+      "address": "7 Old Town Rd, Lviv",
+      "opening_hours": [
+        {
+          "id": 148,
+          "weekday": 1,
+          "cafe_id": 22,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 149,
+          "weekday": 2,
+          "cafe_id": 22,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 150,
+          "weekday": 3,
+          "cafe_id": 22,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 151,
+          "weekday": 4,
+          "cafe_id": 22,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 152,
+          "weekday": 5,
+          "cafe_id": 22,
+          "open_time": "09:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 153,
+          "weekday": 6,
+          "cafe_id": 22,
+          "open_time": "10:00:00.000Z",
+          "close_time": "23:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 154,
+          "weekday": 7,
+          "cafe_id": 22,
+          "open_time": "10:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Kids Friendly", "Power Outlets"],
+      "workspaces": ["Call Zone"],
+      "menu_food_options": ["All-Day Breakfast"],
+      "status": ["Open Now", "Takeaway"]
+    },
+    {
+      "id": 23,
+      "name": "Digital Drip",
+      "address": "9 Tech Park, Kharkiv",
+      "opening_hours": [
+        {
+          "id": 155,
+          "weekday": 1,
+          "cafe_id": 23,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 156,
+          "weekday": 2,
+          "cafe_id": 23,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 157,
+          "weekday": 3,
+          "cafe_id": 23,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 158,
+          "weekday": 4,
+          "cafe_id": 23,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 159,
+          "weekday": 5,
+          "cafe_id": 23,
+          "open_time": "07:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 160,
+          "weekday": 6,
+          "cafe_id": 23,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        },
+        {
+          "id": 161,
+          "weekday": 7,
+          "cafe_id": 23,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Laptop Friendly", "Quiet Environment"],
+      "workspaces": ["Laptop Friendly"],
+      "menu_food_options": ["Sugar-Free"],
+      "status": ["Open Now"]
+    },
+    {
+      "id": 24,
+      "name": "Coastal Brew",
+      "address": "4 Sea View Ave, Odessa",
+      "opening_hours": [
+        {
+          "id": 162,
+          "weekday": 1,
+          "cafe_id": 24,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 163,
+          "weekday": 2,
+          "cafe_id": 24,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 164,
+          "weekday": 3,
+          "cafe_id": 24,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 165,
+          "weekday": 4,
+          "cafe_id": 24,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 166,
+          "weekday": 5,
+          "cafe_id": 24,
+          "open_time": "08:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 167,
+          "weekday": 6,
+          "cafe_id": 24,
+          "open_time": "09:00:00.000Z",
+          "close_time": "22:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 168,
+          "weekday": 7,
+          "cafe_id": 24,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Outdoor Seating", "Pet Friendly"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["Gluten-Free"],
+      "status": ["Open Now"]
+    },
+    {
+      "id": 25,
+      "name": "Metro Beans",
+      "address": "11 Station Road, Dnipro",
+      "opening_hours": [
+        {
+          "id": 169,
+          "weekday": 1,
+          "cafe_id": 25,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 170,
+          "weekday": 2,
+          "cafe_id": 25,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 171,
+          "weekday": 3,
+          "cafe_id": 25,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 172,
+          "weekday": 4,
+          "cafe_id": 25,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 173,
+          "weekday": 5,
+          "cafe_id": 25,
+          "open_time": "08:30:00.000Z",
+          "close_time": "21:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 174,
+          "weekday": 6,
+          "cafe_id": 25,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 175,
+          "weekday": 7,
+          "cafe_id": 25,
+          "open_time": null,
+          "close_time": null,
+          "is_open": false
+        }
+      ],
+      "amenities": ["Wheelchair Accessible"],
+      "workspaces": ["Laptop Friendly", "Call Zone"],
+      "menu_food_options": ["Vegan Options"],
+      "status": ["Open Now", "Takeaway"]
+    },
+    {
+      "id": 26,
+      "name": "Sunday Sip",
+      "address": "21 Leisure Street, Kyiv",
+      "opening_hours": [
+        {
+          "id": 176,
+          "weekday": 1,
+          "cafe_id": 26,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 177,
+          "weekday": 2,
+          "cafe_id": 26,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 178,
+          "weekday": 3,
+          "cafe_id": 26,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 179,
+          "weekday": 4,
+          "cafe_id": 26,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 180,
+          "weekday": 5,
+          "cafe_id": 26,
+          "open_time": "08:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 181,
+          "weekday": 6,
+          "cafe_id": 26,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 182,
+          "weekday": 7,
+          "cafe_id": 26,
+          "open_time": "09:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Outdoor Seating", "Kids Friendly"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["All-Day Breakfast"],
+      "status": ["Open Now", "Takeaway"]
+    },
+    {
+      "id": 27,
+      "name": "Lazy Sunday Cafe",
+      "address": "12 Garden Lane, Lviv",
+      "opening_hours": [
+        {
+          "id": 183,
+          "weekday": 1,
+          "cafe_id": 27,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 184,
+          "weekday": 2,
+          "cafe_id": 27,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 185,
+          "weekday": 3,
+          "cafe_id": 27,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 186,
+          "weekday": 4,
+          "cafe_id": 27,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 187,
+          "weekday": 5,
+          "cafe_id": 27,
+          "open_time": "08:30:00.000Z",
+          "close_time": "21:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 188,
+          "weekday": 6,
+          "cafe_id": 27,
+          "open_time": "09:00:00.000Z",
+          "close_time": "21:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 189,
+          "weekday": 7,
+          "cafe_id": 27,
+          "open_time": "09:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Laptop Friendly", "Quiet Environment"],
+      "workspaces": ["Laptop Friendly", "Call Zone"],
+      "menu_food_options": ["Vegan Options", "Sugar-Free"],
+      "status": ["Open Now"]
+    },
+    {
+      "id": 28,
+      "name": "Weekend Roast",
+      "address": "33 Riverside Blvd, Odessa",
+      "opening_hours": [
+        {
+          "id": 190,
+          "weekday": 1,
+          "cafe_id": 28,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 191,
+          "weekday": 2,
+          "cafe_id": 28,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 192,
+          "weekday": 3,
+          "cafe_id": 28,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 193,
+          "weekday": 4,
+          "cafe_id": 28,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 194,
+          "weekday": 5,
+          "cafe_id": 28,
+          "open_time": "07:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 195,
+          "weekday": 6,
+          "cafe_id": 28,
+          "open_time": "08:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 196,
+          "weekday": 7,
+          "cafe_id": 28,
+          "open_time": "08:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Pet Friendly", "Outdoor Seating"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["Gluten-Free", "Sugar-Free"],
+      "status": ["Open Now", "Takeaway"]
+    },
+    {
+      "id": 29,
+      "name": "Bright Mornings",
+      "address": "8 Sunrise Lane, Dnipro",
+      "opening_hours": [
+        {
+          "id": 197,
+          "weekday": 1,
+          "cafe_id": 29,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 198,
+          "weekday": 2,
+          "cafe_id": 29,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 199,
+          "weekday": 3,
+          "cafe_id": 29,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 200,
+          "weekday": 4,
+          "cafe_id": 29,
+          "open_time": "08:30:00.000Z",
+          "close_time": "19:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 201,
+          "weekday": 5,
+          "cafe_id": 29,
+          "open_time": "08:30:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 202,
+          "weekday": 6,
+          "cafe_id": 29,
+          "open_time": "09:00:00.000Z",
+          "close_time": "20:30:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 203,
+          "weekday": 7,
+          "cafe_id": 29,
+          "open_time": "09:00:00.000Z",
+          "close_time": "20:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Laptop Friendly", "Power Outlets"],
+      "workspaces": ["Laptop Friendly", "Call Zone"],
+      "menu_food_options": ["Vegan Options"],
+      "status": ["Open Now"]
+    },
+    {
+      "id": 30,
+      "name": "Sunday Brew",
+      "address": "5 Meadow Street, Kharkiv",
+      "opening_hours": [
+        {
+          "id": 204,
+          "weekday": 1,
+          "cafe_id": 30,
+          "open_time": "07:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 205,
+          "weekday": 2,
+          "cafe_id": 30,
+          "open_time": "07:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 206,
+          "weekday": 3,
+          "cafe_id": 30,
+          "open_time": "07:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 207,
+          "weekday": 4,
+          "cafe_id": 30,
+          "open_time": "07:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 208,
+          "weekday": 5,
+          "cafe_id": 30,
+          "open_time": "07:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 209,
+          "weekday": 6,
+          "cafe_id": 30,
+          "open_time": "08:00:00.000Z",
+          "close_time": "19:00:00.000Z",
+          "is_open": true
+        },
+        {
+          "id": 210,
+          "weekday": 7,
+          "cafe_id": 30,
+          "open_time": "08:00:00.000Z",
+          "close_time": "18:00:00.000Z",
+          "is_open": true
+        }
+      ],
+      "amenities": ["Quiet Environment", "Outdoor Seating"],
+      "workspaces": ["Quiet Environment"],
+      "menu_food_options": ["All-Day Breakfast", "Sugar-Free"],
+      "status": ["Open Now", "Takeaway"]
+    }
+  ],
+  "prev_page": null,
+  "next_page": null,
+  "total_pages": 1,
+  "total_items": 6
+}

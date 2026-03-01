@@ -1,0 +1,179 @@
+@import '../../../assets/styles/main';
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid $color-stroke;
+  border-radius: 16px;
+  background-color: $color-white;
+}
+
+.reviewAsnwer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  // padding-inline: 16px;
+  background-color: $color-white;
+}
+
+.review__info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review__img {
+  display: inline-block;
+  width: 64px;
+  height: 64px;
+}
+
+.review__userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.review__user {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 31px;
+  color: $color-text-primary;
+}
+
+.review__userRate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review__rate {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+
+  font-weight: 400;
+  line-height: 15px;
+  color: $color-text-primary;
+}
+
+.review__icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-image: url('../../../assets/icons/cafe-icons/star-icon.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.review__rateDate {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+  color: #7f7f94;
+}
+
+.review__comment {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: $color-text-primary;
+}
+
+.review__action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review__actionInfo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+
+  font-weight: 400;
+  line-height: 20px;
+  background-color: inherit;
+}
+
+.review__actionIcon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+}
+
+.review__dropWrapper {
+  position: relative;
+}
+
+.review__dropDown {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  background-color: inherit;
+  cursor: pointer;
+}
+
+.review__menu {
+  position: absolute;
+  right: 0;
+  margin-top: 8px;
+  padding: 10px 8px;
+  border: 1px solid $color-stroke;
+  border-radius: 8px;
+  background-color: #f3f3f8;
+}
+
+.review__menuItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 98px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  line-height: 20px;
+  color: $color-text-primary;
+}
+
+.review__iconItem {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.review__answer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  padding: 9px 10px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: $color-text-primary;
+  background-color: inherit;
+  cursor: pointer;
+}
+
+.review__answerIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+
+  transition: transform 0.3s ease-in;
+}
+
+.review__answerIconActive {
+  transform: rotate(180deg);
+}
