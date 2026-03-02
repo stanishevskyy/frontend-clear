@@ -1,6 +1,9 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 //eslint-disable-next-line
-import { CafeDetail } from '../shared/types/serviceTypes/example-cafe-details.type';
+import {
+  Cafe,
+  Reviews,
+} from '../shared/types/serviceTypes/example-cafe-details.type';
 import { cafeServices } from '../shared/services/cafeServices';
 
 export interface LoadingState {
@@ -8,24 +11,16 @@ export interface LoadingState {
   error: string | null;
 }
 
-const initialState: CafeDetail & LoadingState = {
+const initialState: Cafe & LoadingState = {
   id: 0,
   name: '',
   city: { id: 0, name: '' },
   address: '',
   phone: '',
-  website: '',
-  instagram: '',
   description: '',
-  seats: 0,
   opening_hours: [],
-  amenities: [],
-  workspaces: [],
-  menu_food_options: [],
-  status: [],
   menus: [],
   reviews: [],
-  ratings: [],
   loading: false,
   error: null,
 };
@@ -42,7 +37,11 @@ export const fetchCafeDetails = createAsyncThunk(
 export const CafeDetailsSlice = createSlice({
   name: 'cafeDetails',
   initialState,
-  reducers: {},
+  reducers: {
+    addNewComment: (state, action: PayloadAction<Reviews>) => {
+      state.reviews.push(action.payload);
+    },
+  },
   extraReducers: builder => {
     builder
       .addCase(fetchCafeDetails.pending, state => {
@@ -61,3 +60,4 @@ export const CafeDetailsSlice = createSlice({
 });
 
 export default CafeDetailsSlice.reducer;
+export const { addNewComment } = CafeDetailsSlice.actions;

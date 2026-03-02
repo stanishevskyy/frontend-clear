@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import classNames from 'classnames';
 
 import styles from './CreateUser.module.scss';
@@ -12,6 +12,12 @@ import ArrowDown from '../../../assets/icons/form-icons-validation/arrow-down.sv
 import ErrorIcon from '../../../assets/icons/form-icons-validation/error.svg';
 
 import { UserInfo } from '../../../shared/types/UserInfo';
+import { useAppDispatch, useAppSelector } from '../../../store/hooks';
+import { resetRegistration } from '../../../store/registrationSlice';
+import { registerUser } from '../../../store/UsersSlice';
+
+//eslint-disable-next-line
+import { UserDetails } from '../../../shared/types/serviceTypes/example-user-details.type';
 
 const countries = [
   'Ukraine',
@@ -37,9 +43,45 @@ export const CreateUser = () => {
   const [isMonthOpen, setIsMonthOpen] = useState(false);
   const [isYearOpen, setIsYearOpen] = useState(false);
 
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [isBack, setIsBack] = useState(false);
+  const registation = useAppSelector(state => state.registration);
+  const dispatch = useAppDispatch();
+
   const currentYear = new Date().getFullYear();
 
-  const onSubmit = (data: UserInfo) => {};
+  const onSubmit = (data: UserInfo) => {
+    const newUser: UserDetails = {
+      id: +new Date(), // унікальний id
+      email: registation.email, // email з registrationSlice
+      password: registation.password, // пароль з registrationSlice
+      firstName: data.firstName,
+      lastName: data.lastName,
+      country: data.country,
+      birth: `${data.day}.${data.month}.${data.year}`,
+      phone: '', // нове поле телефон
+      avatar_url: '', // нове поле фото (необов’язкове)
+      reviews: { ownReview: [], answerReview: [] },
+      reports: [],
+      historyItems: [],
+    };
+
+    // Додаємо користувача у usersSlice
+    dispatch(registerUser(newUser));
+
+    // Очищаємо registrationSlice
+    dispatch(resetRegistration());
+
+    setIsSuccess(true);
+  };
+
+  if (isBack) {
+    return <Navigate to="/auth/register/create-password" replace />;
+  }
+
+  if (isSuccess) {
+    return <Navigate to="/" replace />;
+  }
 
   return (
     <AnimatePresence mode="wait">
@@ -413,6 +455,7 @@ export const CreateUser = () => {
                 <button
                   type="button"
                   className={styles.create__buttonSecondary}
+                  onClick={() => setIsBack(true)}
                 >
                   Back
                 </button>

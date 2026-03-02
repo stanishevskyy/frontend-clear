@@ -2,8 +2,12 @@ import styles from './Settings.module.scss';
 
 //eslint-disable-next-line
 import ArrowDown from '../../../../assets/icons/form-icons-validation/arrow-down.svg';
+import { useAppDispatch } from '../../../../store/hooks';
+import { logoutActiveUser } from '../../../../store/UsersSlice';
 
 export const Settings = () => {
+  const dispatch = useAppDispatch();
+
   return (
     <section className={styles.settings}>
       <div className={styles.settings__interface}>
@@ -169,7 +173,12 @@ export const Settings = () => {
                 remain intact.
               </p>
             </div>
-            <button className={styles.settings__logoutButton}>Log out</button>
+            <button
+              className={styles.settings__logoutButton}
+              onClick={() => dispatch(logoutActiveUser())}
+            >
+              Log out
+            </button>
           </div>
         </div>
       </div>

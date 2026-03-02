@@ -5,6 +5,8 @@ import styles from './UserProfile.module.scss';
 //eslint-disable-next-line
 import ArrowDown from '../../../../assets/icons/form-icons-validation/arrow-down.svg';
 import { useEffect, useState } from 'react';
+import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
+import { updateProfile } from '../../../../store/UsersSlice';
 
 const countries = [
   'Ukraine',
@@ -19,12 +21,114 @@ const countries = [
 
 export const UserProfile = () => {
   const [isLoading, setIsLoading] = useState(true);
+  const { users, activeUserId } = useAppSelector(state => state.users);
+  const dispatch = useAppDispatch();
+  const activeUser = users.find(u => u.id === activeUserId);
+  const [phoneValue, setPhoneValue] = useState(activeUser?.phone);
+  const [emailValue, setEmailValue] = useState(activeUser?.email);
+  const [passwordValue, setPasswordValue] = useState(activeUser?.password);
+
+  const [isEditingPhone, setIsEditingPhone] = useState({
+    phone: false,
+    email: false,
+    password: false,
+  });
+  const [errors, setErrors] = useState({
+    phone: '',
+    email: '',
+    password: '',
+  });
+
+  const validateEmail = (email: string) => {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!regex.test(email)) {
+      return 'Invalid email format';
+    }
+
+    return '';
+  };
+
+  const validatePassword = (password: string) => {
+    if (password.length < 8) {
+      return 'Password must be at least 8 characters';
+    }
+
+    if (!/[A-Z]/.test(password)) {
+      return 'Password must contain at least one uppercase letter';
+    }
+
+    if (!/\d/.test(password)) {
+      return 'Password must contain at least one number';
+    }
+
+    return '';
+  };
+
+  const validatePhone = (phone: string) => {
+    const cleaned = phone.replace(/\D/g, '');
+
+    if (cleaned.length !== 12) {
+      return 'Phone number must contain 9 digits after +380';
+    }
+
+    if (!cleaned.startsWith('380')) {
+      return 'Phone must start with 380';
+    }
+
+    return '';
+  };
+
+  const handleSave = () => {
+    const phoneError = phoneValue ? validatePhone(phoneValue) : '';
+    const emailError = emailValue ? validateEmail(emailValue) : '';
+    const passwordError = passwordValue ? validatePassword(passwordValue) : '';
+
+    setErrors({
+      phone: phoneError,
+      email: emailError,
+      password: passwordError,
+    });
+
+    if (phoneError || emailError || passwordError) {
+      return;
+    }
+
+    if (!activeUser) {
+      return;
+    }
+
+    dispatch(
+      updateProfile({
+        id: activeUser.id as number,
+        data: {
+          phone: phoneValue,
+          email: emailValue,
+          password: passwordValue,
+        },
+      }),
+    );
+
+    setTimeout(() => {
+      setIsLoading(true);
+    }, 300);
+  };
+
+  const formatPhoneUA = (phone: string) => {
+    const cleaned = phone.replace(/\D/g, '');
+
+    if (cleaned.length !== 9) {
+      return '+380';
+    }
+
+    return `+380 ${cleaned.slice(0, 3)} ${cleaned.slice(3, 5)} ${cleaned.slice(5, 7)} ${cleaned.slice(7, 9)}`;
+  };
 
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(false);
     }, 300);
-  }, []);
+  }, [isLoading]);
 
   return (
     <>
@@ -43,7 +147,7 @@ export const UserProfile = () => {
                 type="text"
                 id="firstName"
                 className={styles.user__input}
-                defaultValue="Wade"
+                defaultValue={activeUser?.firstName}
               />
             )}
           </div>
@@ -59,7 +163,7 @@ export const UserProfile = () => {
                 type="text"
                 id="lastName"
                 className={styles.user__input}
-                defaultValue="Warren"
+                defaultValue={activeUser?.lastName}
               />
             )}
           </div>
@@ -71,26 +175,46 @@ export const UserProfile = () => {
             <div className={styles.user__phone}>
               {isLoading ? (
                 <div className={styles.user__inputSkeletonSpec}></div>
-              ) : (
+              ) : isEditingPhone.phone ? (
                 <IMaskInput
-                  mask="+{38} 000 000 00 00"
+                  value={phoneValue || ''}
+                  mask="+{380} 000 00 00 00"
                   unmask={true}
-                  lazy={true} // без ___
-                  id="phone"
+                  lazy={true}
                   className={styles.user__input}
-                  placeholder="+38"
-                  // onAccept={value => console.log(value)}
-                  aria-label="Phone number"
+                  placeholder="+380"
+                  onAccept={value => {
+                    setPhoneValue(value);
+                    // if (!activeUser) {
+                    //   return;
+                    // }
+                    // dispatch(
+                    //   updateProfile({
+                    //     id: activeUser.id as number,
+                    //     data: { phone: value },
+                    //   }),
+                    // );
+                  }}
                 />
+              ) : (
+                <div className={styles.user__inputText}>
+                  {phoneValue ? formatPhoneUA(phoneValue.slice(3)) : `+380`}
+                </div>
               )}
               <button
                 type="button"
                 className={styles.user__changeBtn}
                 aria-label="Change phone number"
+                onClick={() =>
+                  setIsEditingPhone(prev => ({ ...prev, phone: !prev.phone }))
+                }
               >
-                Change number
+                {isEditingPhone.phone ? 'Save' : 'Change number'}
               </button>
             </div>
+            {errors.phone && (
+              <p className={styles.user__error}>{errors.phone}</p>
+            )}
           </div>
         </fieldset>
 
@@ -104,22 +228,31 @@ export const UserProfile = () => {
             <div className={styles.user__phone}>
               {isLoading ? (
                 <div className={styles.user__inputSkeletonSpec}></div>
-              ) : (
+              ) : isEditingPhone.email ? (
                 <input
                   type="email"
                   id="email"
                   className={styles.user__input}
-                  defaultValue="Name@example.com"
+                  value={emailValue}
+                  onChange={event => setEmailValue(event.target.value)}
                 />
+              ) : (
+                <div className={styles.user__inputText}>{emailValue}</div>
               )}
               <button
                 type="button"
                 className={styles.user__changeBtn}
                 aria-label="Change e-mail"
+                onClick={() =>
+                  setIsEditingPhone(prev => ({ ...prev, email: !prev.email }))
+                }
               >
-                Change e-mail
+                {isEditingPhone.email ? 'Save' : ' Change e-mail'}
               </button>
             </div>
+            {errors.email && (
+              <p className={styles.user__error}>{errors.email}</p>
+            )}
           </div>
 
           <div className={styles.user__fieldWrapper}>
@@ -135,16 +268,26 @@ export const UserProfile = () => {
                   id="password"
                   className={styles.user__input}
                   defaultValue="********"
+                  onChange={event => setPasswordValue(event.target.value)}
                 />
               )}
               <button
                 type="button"
                 className={styles.user__changeBtn}
                 aria-label="Change password"
+                onClick={() =>
+                  setIsEditingPhone(prev => ({
+                    ...prev,
+                    password: !prev.password,
+                  }))
+                }
               >
-                Change password
+                {isEditingPhone.password ? 'Save' : 'Change password'}
               </button>
             </div>
+            {errors.password && (
+              <p className={styles.user__error}>{errors.password}</p>
+            )}
           </div>
           <div className={styles.user__fieldWrapper}>
             <label className={styles.user__label} htmlFor="country">
@@ -163,7 +306,7 @@ export const UserProfile = () => {
                   aria-haspopup="listbox"
                   className={styles.user__countryBtn}
                 >
-                  {'Country'}
+                  {activeUser?.country}
                   <img src={ArrowDown} alt="" aria-hidden="true" />
                 </button>
 
@@ -215,7 +358,9 @@ export const UserProfile = () => {
           </label>
         </div>
 
-        <button className={styles.user__saveBtn}>Save changes</button>
+        <button className={styles.user__saveBtn} onClick={handleSave}>
+          Save changes
+        </button>
       </div>
     </>
   );

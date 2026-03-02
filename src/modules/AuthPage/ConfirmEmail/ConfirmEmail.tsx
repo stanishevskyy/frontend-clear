@@ -3,9 +3,13 @@ import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import styles from './ConfirmEmail.module.scss';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { useAppSelector } from '../../../store/hooks';
 
 export const ConfirmEmail = () => {
+  const registration = useAppSelector(state => state.registration);
+  const [isBack, setIsBack] = useState(false);
+
   const code = '123456'.split('');
   const navigate = useNavigate();
   const [currentCode, setCurrentCode] = useState<string[]>(
@@ -62,6 +66,10 @@ export const ConfirmEmail = () => {
     event.preventDefault();
   };
 
+  if (isBack) {
+    return <Navigate to="/auth/register" replace />;
+  }
+
   return (
     <AnimatePresence mode="wait">
       <motion.div
@@ -86,8 +94,8 @@ export const ConfirmEmail = () => {
             </h3>
 
             <p className={styles.confirm__info}>
-              A message with a verification code has been sent to
-              Name@example.com. Enter the code to finish this registration
+              {`A message with a verification code has been sent to
+              ${registration.email}. Enter the code to finish this registration`}
             </p>
 
             <form
@@ -124,7 +132,12 @@ export const ConfirmEmail = () => {
               </a>
 
               <fieldset className={styles.login__buttons}>
-                <button className={styles.login__buttonSecondary}>Back</button>
+                <button
+                  className={styles.login__buttonSecondary}
+                  onClick={() => setIsBack(true)}
+                >
+                  Back
+                </button>
                 <button
                   className={styles.login__buttonPrimary}
                   disabled={!isAvailable}

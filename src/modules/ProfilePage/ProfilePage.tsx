@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { Navigate, NavLink, Outlet } from 'react-router-dom';
 
 import classNames from 'classnames';
 
@@ -15,16 +15,30 @@ import { ProfileAccountSkeleton } from '../../shared/components/ProfileAccountSk
 import AvatarMobile from '../../assets/images/profile-images/avatar-mobile.png';
 //eslint-disable-next-line
 import AvatarAll from '../../assets/images/profile-images/avatar-tablet-more.png';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { loadUsersFromStorage } from '../../store/UsersSlice';
 
 export const ProfilePage = () => {
   const [isNavSelectOpen, setIsNavSelectOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
+  const { users, activeUserId } = useAppSelector(state => state.users);
+  const dispatch = useAppDispatch();
+  const activeUser = users.find(u => u.id === activeUserId);
+
   useEffect(() => {
-    setTimeout(() => {
+    dispatch(loadUsersFromStorage());
+
+    const timer = setTimeout(() => {
       setIsLoading(false);
     }, 300);
-  }, []);
+
+    return () => clearTimeout(timer);
+  }, [dispatch]);
+
+  if (!activeUserId) {
+    return <Navigate to="/auth/login" replace />;
+  }
 
   return (
     <main className={styles.profile}>
@@ -196,19 +210,32 @@ export const ProfilePage = () => {
           <ProfileAccountSkeleton />
         ) : (
           <article className={styles.profile__accountInfo}>
-            <img
-              src={AvatarMobile}
-              srcSet={`${AvatarAll} 640w, ${AvatarAll} 1200w`}
-              sizes="(max-width: 640px) 100vw, 1200px"
-              alt="User avatar"
-              className={styles.profile__img}
-            />
+            {activeUser?.avatar_url ? (
+              <img
+                src={activeUser.avatar_url}
+                srcSet={`${AvatarAll} 640w, ${AvatarAll} 1200w`}
+                sizes="(max-width: 640px) 100vw, 1200px"
+                alt="User avatar"
+                className={styles.profile__img}
+              />
+            ) : (
+              <img
+                src={AvatarMobile}
+                srcSet={`${AvatarAll} 640w, ${AvatarAll} 1200w`}
+                sizes="(max-width: 640px) 100vw, 1200px"
+                alt="User avatar"
+                className={styles.profile__img}
+              />
+            )}
 
             <div className={styles.profile__acoountWprapper}>
               <p className={styles.profile__accountName}>
-                <span>Wade</span> <span>Warren</span>
+                <span>{activeUser?.firstName}</span>{' '}
+                <span>{activeUser?.lastName}</span>
               </p>
-              <p className={styles.profile__accountEmail}>name@example.com</p>
+              <p className={styles.profile__accountEmail}>
+                {activeUser?.email}
+              </p>
               <button className={styles.profile__changePhoto}>
                 Change photo
               </button>

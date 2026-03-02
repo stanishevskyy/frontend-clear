@@ -6,7 +6,17 @@ import { CafeCardMenu } from '../CafeCardMenu';
 
 import ArrowIcon from '../../../../assets/icons/menu-icons/arrow-icon.svg';
 
-export const CafeMenu = () => {
+//eslint-disable-next-line
+import { Menu } from '../../../../shared/types/serviceTypes/example-cafe-details.type';
+import React from 'react';
+
+type Props = {
+  menus: Menu[];
+};
+
+export const CafeMenu: React.FC<Props> = ({ menus }) => {
+  const preparedMenus = menus.flatMap(menu => menu.items).slice(0, 6);
+
   return (
     <section className={styles.cardContainer}>
       <div className={styles.cardContainer__wrapper}>
@@ -27,12 +37,16 @@ export const CafeMenu = () => {
         </Link>
       </div>
       <div className={styles.cardContainer__cards}>
+        {/* <CafeCardMenu />
         <CafeCardMenu />
         <CafeCardMenu />
         <CafeCardMenu />
         <CafeCardMenu />
-        <CafeCardMenu />
-        <CafeCardMenu />
+        <CafeCardMenu /> */}
+
+        {preparedMenus.map(menu => (
+          <CafeCardMenu key={menu.id} menu={menu} />
+        ))}
       </div>
     </section>
   );

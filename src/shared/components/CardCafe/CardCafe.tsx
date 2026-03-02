@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import styles from './CardCafe.module.scss';
 
 import CardImage from '../../../assets/images/card-images/card-image.png';
@@ -7,9 +7,13 @@ import LoactionIcon from '../../../assets/icons/cart-icons/location-pin-icon.svg
 import ClockIcon from '../../../assets/icons/cart-icons/clock-icon.svg';
 import FavoritesIcon from '../../../assets/icons/cart-icons/favorites-icon.svg';
 import BinIcon from '../../../assets/icons/cafe-icons/bin-icon.svg';
-import React from 'react';
+import React, { useState } from 'react';
 
 import { ExampleCafeType } from '../../types/serviceTypes/example-cafe.type';
+import { useAppDispatch, useAppSelector } from '../../../store/hooks';
+import { OpeningHoursType } from '../../types/serviceTypes/opening-hours.type';
+import { History } from '../../types/serviceTypes/example-user-details.type';
+import { addToHistory } from '../../../store/UsersSlice';
 
 type Props = {
   isFavoritesOpen?: boolean;
@@ -20,7 +24,8 @@ export const CardCafe: React.FC<Props> = ({
   isFavoritesOpen = false,
   cafe,
 }) => {
-  // const currentDay = new Date().getDay();
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const currentDayIndex = ((new Date().getDay() + 6) % 7) + 1;
 
   const currentDayWorking = cafe?.opening_hours.find(
@@ -33,10 +38,60 @@ export const CardCafe: React.FC<Props> = ({
     ? currentDayWorking.close_time.slice(0, 5)
     : '';
 
+  const { activeUserId } = useAppSelector(state => state.users);
+
+  const handleAddToHistory = (
+    userId: number,
+    id: number,
+    name: string,
+    address: string,
+    hours: OpeningHoursType[],
+  ) => {
+    const newHistoryItem: History = {
+      id,
+      name,
+      address,
+      opening_hours: hours,
+      time: new Date().toISOString(),
+    };
+
+    dispatch(
+      addToHistory({
+        userId,
+        historyItem: newHistoryItem,
+      }),
+    );
+  };
+
+  const handleBookNow = () => {
+    if (!cafe?.id || !cafe?.name) {
+      return;
+    }
+
+    if (activeUserId) {
+      // Додаємо в історію
+      handleAddToHistory(
+        activeUserId,
+        cafe.id,
+        cafe.name,
+        cafe.address,
+        cafe.opening_hours,
+      );
+
+      // Навігація до сторінки кафе
+      const slug = cafe.name.toLowerCase().replace(/\s+/g, '-');
+
+      navigate(`/${slug}/${cafe.id}`);
+    } else {
+      // Користувач не авторизований → редірект на логін
+      navigate('/auth/login', { state: { from: window.location.pathname } });
+    }
+  };
+
   return (
     <article className={styles.cardCafe__card}>
-      <NavLink
-        to="/cafeId"
+      <div
+        // to="/cafeId"
         className={styles.cardCafe__cardLink}
         aria-label="Go to Black Honey cafe page"
       >
@@ -52,7 +107,7 @@ export const CardCafe: React.FC<Props> = ({
         {/* <span className={styles.cardCafe__cardLabel} aria-hidden="true">
           15% OFF
         </span> */}
-      </NavLink>
+      </div>
 
       <div className={styles.cardCafe__bottom}>
         <p className={styles.cardCafe__cardTitle}>
@@ -85,13 +140,13 @@ export const CardCafe: React.FC<Props> = ({
         </div>
 
         <div className={styles.cardCafe__buttons}>
-          <Link
-            to="/cafeId"
+          <button
             className={styles.cardCafe__button}
             aria-label="Book a table at Black Honey cafe"
+            onClick={handleBookNow}
           >
             Book now
-          </Link>
+          </button>
 
           {isFavoritesOpen ? (
             <button

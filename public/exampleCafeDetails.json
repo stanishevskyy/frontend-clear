@@ -4,10 +4,7 @@
   "city": { "id": 101, "name": "Kyiv" },
   "address": "123 Main Street, Kyiv",
   "phone": "+380 44 123 4567",
-  "website": "https://coffeehub.com/",
-  "instagram": "https://instagram.com/coffeehub",
-  "description": "A cozy place for work and meetings, with great coffee and vegan options.",
-  "seats": 50,
+  "description": "Step into a thoughtfully designed thematic café inspired by art,creativity, and slow living.Every detail — from the interior to the menu — is carefully curavted to create a unique atmosphere where guests can truly disconnect from the rush of everyday life. The space combines warm lighting, natural materials, and subtle artistic elements that reflect the café’s concept. Each area is designed for a different mood: cozy nooks with velvet armchairs offer a sanctuary for quiet reflection or deep work, while open, light-filled spaces invite conversation and shared inspiration. The air is always filled with the comforting aroma of freshly roasted beans and the soft backdrop of ambient music. Our menu is an extension of this artistic vision, featuring seasonal, locally sourced ingredients transformed into dishes that are as visually stunning as they are delicious. Here, coffee is not just a drink, but a daily ritual that invites you to pause and find beauty in the present moment.",
   "opening_hours": [
     {
       "id": 1,
@@ -82,52 +79,99 @@
       ]
     }
   ],
-  "amenities": ["Laptop Friendly", "Power Outlets", "Pet Friendly"],
-  "workspaces": ["Laptop Friendly", "Quiet Environment"],
-  "menu_food_options": ["Vegan Options", "Gluten-Free"],
-  "status": ["Table Booking"],
   "menus": [
     {
       "id": 1,
       "name": "Breakfast Menu",
       "cafe_id": 1,
+      "image_url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836",
       "cafe": { "id": 1, "name": "Coffee Hub" },
       "items": [
         {
           "id": 1,
           "name": "Vegan Pancakes",
           "price": 120,
-          "menu_id": 1,
-          "menu": { "id": 1, "name": "Breakfast Menu" }
+          "image_url": "https://images.unsplash.com/photo-1525351484163-7529414344d8",
+          "menu_id": 1
         },
         {
           "id": 2,
           "name": "Cappuccino",
           "price": 50,
-          "menu_id": 1,
-          "menu": { "id": 1, "name": "Breakfast Menu" }
+          "image_url": "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+          "menu_id": 1
         }
       ]
     },
+
     {
       "id": 2,
       "name": "Lunch Menu",
       "cafe_id": 1,
+      "image_url": "https://images.unsplash.com/photo-1498837167922-ddd27525d352",
       "cafe": { "id": 1, "name": "Coffee Hub" },
       "items": [
         {
           "id": 3,
           "name": "Vegan Salad",
           "price": 90,
-          "menu_id": 2,
-          "menu": { "id": 2, "name": "Lunch Menu" }
+          "image_url": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe",
+          "menu_id": 2
         },
         {
           "id": 4,
           "name": "Espresso",
           "price": 40,
-          "menu_id": 2,
-          "menu": { "id": 2, "name": "Lunch Menu" }
+          "image_url": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a",
+          "menu_id": 2
+        }
+      ]
+    },
+
+    {
+      "id": 3,
+      "name": "Dessert Menu",
+      "cafe_id": 1,
+      "image_url": "https://images.unsplash.com/photo-1551024506-0bccd828d307",
+      "cafe": { "id": 1, "name": "Coffee Hub" },
+      "items": [
+        {
+          "id": 5,
+          "name": "Chocolate Brownie",
+          "price": 85,
+          "image_url": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52",
+          "menu_id": 3
+        },
+        {
+          "id": 6,
+          "name": "Cheesecake",
+          "price": 110,
+          "image_url": "https://images.unsplash.com/photo-1563805042-7684c019e1cb",
+          "menu_id": 3
+        }
+      ]
+    },
+
+    {
+      "id": 4,
+      "name": "Drinks Menu",
+      "cafe_id": 1,
+      "image_url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085",
+      "cafe": { "id": 1, "name": "Coffee Hub" },
+      "items": [
+        {
+          "id": 7,
+          "name": "Matcha Latte",
+          "price": 95,
+          "image_url": "https://images.unsplash.com/photo-1515823064-d6e0c04616a7",
+          "menu_id": 4
+        },
+        {
+          "id": 8,
+          "name": "Fresh Orange Juice",
+          "price": 70,
+          "image_url": "https://images.unsplash.com/photo-1553530666-ba11a7da3888",
+          "menu_id": 4
         }
       ]
     }
@@ -136,30 +180,48 @@
     {
       "id": 1,
       "cafe_id": 1,
-      "user_id": 101,
-      "review": "Great atmosphere and excellent coffee!",
-      "created_at": "2026-03-01T11:54:21.693Z"
-    },
-    {
-      "id": 2,
-      "cafe_id": 1,
-      "user_id": 102,
-      "review": "Loved the vegan options and quiet environment.",
-      "created_at": "2026-03-02T10:00:00.000Z"
-    }
-  ],
-  "ratings": [
-    {
-      "cafe_id": 1,
-      "user_id": 101,
+      "user": {
+        "id": 101,
+        "name": "Анна Коваль",
+        "avatar_url": "https://randomuser.me/api/portraits/women/44.jpg"
+      },
       "rating": 5,
-      "created_at": "2026-03-01T11:54:21.693Z"
-    },
-    {
-      "cafe_id": 1,
-      "user_id": 102,
-      "rating": 4,
-      "created_at": "2026-03-02T10:00:00.000Z"
+      "comment": "Неймовірна атмосфера та дуже смачна кава!",
+      "created_at": "2026-03-01T11:54:21.693Z",
+      "likes_count": 12,
+      "dislikes_count": 1,
+      "comments_count": 2,
+      "comments": [
+        {
+          "id": 201,
+          "review_id": 1,
+          "user": {
+            "id": 104,
+            "name": "Олексій Петров",
+            "avatar_url": "https://randomuser.me/api/portraits/men/75.jpg"
+          },
+          "comment": "Цілком погоджуюсь, кава супер!",
+          "created_at": "2026-03-01T13:00:00.000Z",
+          "likes_count": 3,
+          "dislikes_count": 0,
+          "user_reaction": "like"
+        },
+        {
+          "id": 202,
+          "review_id": 1,
+          "user": {
+            "id": 105,
+            "name": "Марина Сидоренко",
+            "avatar_url": "https://randomuser.me/api/portraits/women/56.jpg"
+          },
+          "comment": "Атмосфера дійсно неймовірна!",
+          "created_at": "2026-03-01T14:15:00.000Z",
+          "likes_count": 1,
+          "dislikes_count": 0
+        }
+      ],
+      "is_reported": false,
+      "reports": []
     }
   ]
 }

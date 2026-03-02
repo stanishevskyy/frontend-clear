@@ -67,6 +67,18 @@
   background-color: inherit;
 }
 
+.user__inputText {
+  flex: 2;
+  padding: 10px 8px;
+  border: 1px solid $color-stroke;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: $color-text-primary;
+  background-color: inherit;
+}
+
 .user__phone {
   display: flex;
   flex-direction: column;
@@ -76,6 +88,14 @@
     flex-direction: row;
     align-items: center;
   }
+}
+
+.user__error {
+  font-weight: 400;
+  font-size: 16px;
+
+  line-height: 20px;
+  color: red;
 }
 
 .user__inputSkeletonSpec {

@@ -22,9 +22,10 @@ import { CreateUser } from './modules/AuthPage/CreateUser';
 import { UserProfile } from './modules/ProfilePage/components/UserProfile';
 import { History } from './modules/ProfilePage/components/History';
 import { Reviews } from './modules/ProfilePage/components/Reviews';
-import { Review } from './shared/components/Review';
 import { Reports } from './modules/ProfilePage/components/Reports';
 import { Settings } from './modules/ProfilePage/components/Settings';
+import { MyReviews } from './modules/ProfilePage/components/Reviews/MyReviews';
+import { MyAnswer } from './modules/ProfilePage/components/Reviews/MyAnswer';
 
 export const Root = () => {
   return (
@@ -34,7 +35,7 @@ export const Root = () => {
           <Route path="/" element={<App />}>
             <Route index element={<HomePageCafes />} />
 
-            <Route path=":slug" element={<CafePage />} />
+            <Route path=":slug/:slug" element={<CafePage />} />
             <Route path=":slug/menu" element={<HomePageMenu />} />
             <Route path="home" element={<Navigate to="/" replace />} />
 
@@ -58,8 +59,8 @@ export const Root = () => {
               <Route index element={<UserProfile />} />
               <Route path="history" element={<History />} />
               <Route path="reviews" element={<Reviews />}>
-                <Route index element={<Review />} />
-                <Route path="answer" element={<Review />} />
+                <Route index element={<MyReviews />} />
+                <Route path="answer" element={<MyAnswer />} />
                 <Route path="reports" element={<Reports />} />
               </Route>
               <Route path="settings" element={<Settings />} />

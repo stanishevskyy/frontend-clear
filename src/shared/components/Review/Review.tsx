@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import classNames from 'classnames';
 
@@ -21,7 +21,15 @@ import FlagIcon from '../../../assets/icons/reviews-icons/flag-outline-icon.svg'
 import { ReviewSkeleton } from '../ReviewSkeleton';
 import { useLocation } from 'react-router-dom';
 
-export const Review = () => {
+import { timeAgo } from './utils/getTime';
+import { Reviews } from '../../types/serviceTypes/example-cafe-details.type';
+
+type Props = {
+  review: Reviews;
+  setReivewId?: (value: number | null) => void;
+};
+
+export const Review: React.FC<Props> = ({ review, setReivewId = () => {} }) => {
   const [isAnswerOpen, setIsAnswerOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const { pathname } = useLocation();
@@ -43,29 +51,35 @@ export const Review = () => {
       {/* header of review */}
       <header className={styles.review__info}>
         <img
-          src={PersonImage}
+          // src={PersonImage}
+          src={review.user.avatar_url}
           alt="User avatar Darlene Robertson"
           className={styles.review__img}
         />
 
         <div className={styles.review__userInfo}>
-          <p className={styles.review__user}>Darlene Robertson</p>
+          <p className={styles.review__user}>{review.user.name}</p>
 
           <div className={styles.review__userRate}>
             <p className={styles.review__rate}>
               <span className={styles.review__icon} aria-hidden="true"></span>
-              5.0
+              {Number.isInteger(review.rating)
+                ? `${review.rating}.0`
+                : review.rating}
             </p>
 
-            <time className={styles.review__rateDate} dateTime="2025-01-24">
-              2 weeks ago
+            <time
+              className={styles.review__rateDate}
+              dateTime={review.created_at}
+            >
+              {timeAgo(review.created_at)}
             </time>
           </div>
         </div>
       </header>
 
       {/* review text */}
-      <p className={styles.review__comment}>Nice staff and good taste!</p>
+      <p className={styles.review__comment}>{review.comment}</p>
 
       {/* actions */}
       <footer className={styles.review__action}>
@@ -80,7 +94,7 @@ export const Review = () => {
             className={styles.review__actionIcon}
             aria-hidden="true"
           />
-          256
+          {review.likes_count}
         </button>
 
         <button
@@ -94,13 +108,14 @@ export const Review = () => {
             className={styles.review__actionIcon}
             aria-hidden="true"
           />
-          0
+          {review.dislikes_count}
         </button>
 
         <button
           type="button"
           className={styles.review__actionInfo}
           aria-label="Comment on review"
+          onClick={() => setReivewId(review.id)}
         >
           <img
             src={CommentIcon}
@@ -108,7 +123,7 @@ export const Review = () => {
             className={styles.review__actionIcon}
             aria-hidden="true"
           />
-          2
+          {review.comments_count}
         </button>
 
         <div className={styles.review__dropWrapper}>
@@ -140,127 +155,130 @@ export const Review = () => {
         </div>
       </footer>
 
-      {isAnswerOpen && (
-        <article className={styles.reviewAsnwer}>
-          {/* header of answer */}
-          <header className={styles.review__info}>
-            <img
-              src={PersonImage}
-              alt="User avatar Darlene Robertson"
-              className={styles.review__img}
-            />
+      {isAnswerOpen &&
+        review.comments?.map(reviewAnswer => (
+          <article className={styles.reviewAsnwer} key={reviewAnswer.id}>
+            {/* header of answer */}
+            <header className={styles.review__info}>
+              <img
+                // src={PersonImage}
+                src={reviewAnswer.user.avatar_url}
+                alt="User avatar Darlene Robertson"
+                className={styles.review__img}
+              />
 
-            <div className={styles.review__userInfo}>
-              <p className={styles.review__user}>Darlene Robertson</p>
+              <div className={styles.review__userInfo}>
+                <p className={styles.review__user}>{reviewAnswer.user.name}</p>
 
-              <div className={styles.review__userRate}>
-                <time className={styles.review__rateDate} dateTime="2025-01-24">
-                  1 week ago
-                </time>
+                <div className={styles.review__userRate}>
+                  <time
+                    className={styles.review__rateDate}
+                    dateTime="2025-01-24"
+                  >
+                    {timeAgo(reviewAnswer.created_at)}
+                  </time>
+                </div>
               </div>
-            </div>
-          </header>
+            </header>
 
-          {/* answer text */}
-          <p className={styles.review__comment}>
-            I agree but when I sat under the air conditioner it was very hot. I
-            do not recommend these seats.
-          </p>
+            {/* answer text */}
+            <p className={styles.review__comment}>{reviewAnswer.comment}</p>
 
-          {/* actions */}
-          <footer className={styles.review__action}>
-            <button
-              type="button"
-              className={styles.review__actionInfo}
-              aria-label="Like review"
-            >
-              <img
-                src={HeartIcon}
-                alt=""
-                className={styles.review__actionIcon}
-                aria-hidden="true"
-              />
-              12
-            </button>
-
-            <button
-              type="button"
-              className={styles.review__actionInfo}
-              aria-label="Dislike review"
-            >
-              <img
-                src={HeartBrokenIcon}
-                alt=""
-                className={styles.review__actionIcon}
-                aria-hidden="true"
-              />
-              0
-            </button>
-
-            <button
-              type="button"
-              className={styles.review__actionInfo}
-              aria-label="Comment on review"
-            >
-              <img
-                src={CommentIcon}
-                alt=""
-                className={styles.review__actionIcon}
-                aria-hidden="true"
-              />
-              2
-            </button>
-
-            <div className={styles.review__dropWrapper}>
+            {/* actions */}
+            <footer className={styles.review__action}>
               <button
                 type="button"
-                className={styles.review__dropDown}
-                aria-haspopup="menu"
-                aria-expanded={false}
-                aria-label="Open review actions menu"
+                className={styles.review__actionInfo}
+                aria-label="Like review"
               >
-                <img src={DotsIcon} alt="" aria-hidden="true" />
+                <img
+                  src={HeartIcon}
+                  alt=""
+                  className={styles.review__actionIcon}
+                  aria-hidden="true"
+                />
+                {reviewAnswer.likes_count}
               </button>
-              {false && (
-                <div className={styles.review__menu} role="menu">
-                  <ul>
-                    <li>
-                      <button
-                        role="menuitem"
-                        className={styles.review__menuItem}
-                      >
-                        <img
-                          src={FlagIcon}
-                          alt=""
-                          className={styles.review__iconItem}
-                        />
-                        Report
-                      </button>
-                    </li>
-                  </ul>
-                </div>
-              )}
-            </div>
-          </footer>
-        </article>
-      )}
 
-      <button
-        type="button"
-        aria-label={isAnswerOpen ? 'Hide answer' : 'Show answer'}
-        className={styles.review__answer}
-        onClick={() => setIsAnswerOpen(!isAnswerOpen)}
-      >
-        <span>1 answer</span>
-        <img
-          src={Arrow}
-          className={classNames(`${styles.review__answerIcon}`, {
-            [styles.review__answerIconActive]: isAnswerOpen,
-          })}
-          alt=""
-          aria-hidden="true"
-        />
-      </button>
+              <button
+                type="button"
+                className={styles.review__actionInfo}
+                aria-label="Dislike review"
+              >
+                <img
+                  src={HeartBrokenIcon}
+                  alt=""
+                  className={styles.review__actionIcon}
+                  aria-hidden="true"
+                />
+                {reviewAnswer.dislikes_count}
+              </button>
+
+              {/* <button
+                type="button"
+                className={styles.review__actionInfo}
+                aria-label="Comment on review"
+              >
+                <img
+                  src={CommentIcon}
+                  alt=""
+                  className={styles.review__actionIcon}
+                  aria-hidden="true"
+                />
+              </button> */}
+
+              <div className={styles.review__dropWrapper}>
+                <button
+                  type="button"
+                  className={styles.review__dropDown}
+                  aria-haspopup="menu"
+                  aria-expanded={false}
+                  aria-label="Open review actions menu"
+                >
+                  <img src={DotsIcon} alt="" aria-hidden="true" />
+                </button>
+                {false && (
+                  <div className={styles.review__menu} role="menu">
+                    <ul>
+                      <li>
+                        <button
+                          role="menuitem"
+                          className={styles.review__menuItem}
+                        >
+                          <img
+                            src={FlagIcon}
+                            alt=""
+                            className={styles.review__iconItem}
+                          />
+                          Report
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </footer>
+          </article>
+        ))}
+
+      {review.comments?.length !== 0 && (
+        <button
+          type="button"
+          aria-label={isAnswerOpen ? 'Hide answer' : 'Show answer'}
+          className={styles.review__answer}
+          onClick={() => setIsAnswerOpen(!isAnswerOpen)}
+        >
+          <span>{`${review.comments_count} answer`}</span>
+          <img
+            src={Arrow}
+            className={classNames(`${styles.review__answerIcon}`, {
+              [styles.review__answerIconActive]: isAnswerOpen,
+            })}
+            alt=""
+            aria-hidden="true"
+          />
+        </button>
+      )}
     </article>
   );
 };

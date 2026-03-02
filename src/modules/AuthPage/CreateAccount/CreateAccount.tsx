@@ -11,6 +11,8 @@ import styles from './CreateAccount.module.scss';
 import ErrorIcon from '../../../assets/icons/form-icons-validation/error.svg';
 
 import { AccountType } from '../../../shared/types/AccountType';
+import { useAppDispatch, useAppSelector } from '../../../store/hooks';
+import { setEmail } from '../../../store/registrationSlice';
 
 export const CreateAccount = () => {
   const {
@@ -20,10 +22,19 @@ export const CreateAccount = () => {
   } = useForm<AccountType>({ mode: 'onChange' });
 
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isBack, setIsBack] = useState(false);
+
+  const dispatch = useAppDispatch();
+  const registration = useAppSelector(state => state.registration);
 
   const onSubmit = async (data: AccountType) => {
+    dispatch(setEmail(data.email));
     setIsSuccess(true);
   };
+
+  if (isBack) {
+    return <Navigate to="/auth/login" replace />;
+  }
 
   if (isSuccess) {
     return <Navigate to="/auth/register/confirm-email" replace />;
@@ -69,6 +80,7 @@ export const CreateAccount = () => {
                   })}
                   type="email"
                   id="email"
+                  defaultValue={registration.email}
                   placeholder="Name@example.com"
                   autoComplete="off"
                   {...register('email', {
@@ -92,6 +104,7 @@ export const CreateAccount = () => {
                 <button
                   type="button"
                   className={styles.account__buttonSecondary}
+                  onClick={() => setIsBack(true)}
                 >
                   Back
                 </button>

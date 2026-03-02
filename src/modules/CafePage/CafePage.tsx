@@ -21,17 +21,12 @@ import { CafeHeaderSkeleton } from '../../shared/components/CafeHeaderSkeleton';
 import { CafeMenuSkeleton } from '../../shared/components/CafeMenuSkeleton';
 //eslint-disable-next-line
 import { CafeReviewsSkeleton } from '../../shared/components/CafeReviewsSkeleton';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { fetchCafeDetails } from '../../store/cafeDetailsSlice';
 
 export const CafePage = () => {
   const navigate = useNavigate();
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 300);
-  }, []);
 
   const placeId = 'ChIJp9ELiGzdOkcRjRrpNz4JwL0';
 
@@ -41,21 +36,33 @@ export const CafePage = () => {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  // const openPlace = url => {
-  //   const placeId = extractPlaceId(url);
-  //   if (placeId) {
-  //     window.open(
-  //       `https://www.google.com/maps/place/?q=place_id:${placeId}`,
-  //       '_blank',
-  //     );
-  //   } else {
-  //     alert('Не вдалося знайти Place ID');
-  //   }
-  // };
+  const cafe = useAppSelector(state => state.cafeDetails);
+  const dispatch = useAppDispatch();
+
+  const avarageRating = (
+    cafe.reviews.reduce((acc, el) => acc + el.rating, 0) / cafe.reviews.length
+  ).toFixed(1);
+  const reviewsCount = cafe.reviews.length;
+
+  const currentDayIndex = ((new Date().getDay() + 6) % 7) + 1;
+
+  const currentDayWorking = cafe?.opening_hours.find(
+    el => el.weekday === currentDayIndex,
+  );
+  const openTime = currentDayWorking?.open_time
+    ? currentDayWorking.open_time.slice(0, 5)
+    : '';
+  const closeTime = currentDayWorking?.close_time
+    ? currentDayWorking.close_time.slice(0, 5)
+    : '';
+
+  useEffect(() => {
+    dispatch(fetchCafeDetails());
+  }, []);
 
   return (
     <div className={styles.cafe}>
-      {isLoading ? (
+      {cafe.loading ? (
         <BackSkeleton />
       ) : (
         <button
@@ -69,7 +76,7 @@ export const CafePage = () => {
       )}
 
       <div className={styles.cafe__container}>
-        {isLoading ? (
+        {cafe.loading ? (
           <CafeHeaderSkeleton />
         ) : (
           <section className={styles.cafe__header}>
@@ -90,25 +97,29 @@ export const CafePage = () => {
 
             <div className={styles.cafe__info}>
               <div className={styles.cafe__details}>
-                <h2 className={styles.cafe__title}>Cafe name</h2>
+                <h2 className={styles.cafe__title}>{cafe.name}</h2>
                 <div className={styles.cafe__infoWrapper}>
                   <div className={styles.cafe__detailsWrapper}>
                     <p className={styles.cafe__information}>
                       <span className={styles.cafe__iconStar}></span>
-                      4.5 (25 reviews)
+                      {`${avarageRating} (${reviewsCount} reviews)`}
                     </p>
                     <p className={styles.cafe__information}>
-                      <span className={styles.cafe__iconClcok}></span>9:00-21:00
+                      <span className={styles.cafe__iconClcok}></span>{' '}
+                      {currentDayWorking?.open_time &&
+                      currentDayWorking.close_time
+                        ? `${openTime}-${closeTime}`
+                        : 'Closed today'}
                     </p>
                   </div>
                   <div className={styles.cafe__detailsWrapper}>
                     <p className={styles.cafe__information}>
-                      <span className={styles.cafe__iconPin}></span>3605 Parker
-                      Rd.
+                      <span className={styles.cafe__iconPin}></span>
+                      {cafe.address}
                     </p>
                     <p className={styles.cafe__information}>
-                      <span className={styles.cafe__iconPhone}></span>+380 99
-                      999 9999
+                      <span className={styles.cafe__iconPhone}></span>
+                      {cafe.phone}
                     </p>
                   </div>
                 </div>
@@ -120,23 +131,7 @@ export const CafePage = () => {
                     [styles.cafe__descriptionsDetailsActive]: isCommentsOpen,
                   })}
                 >
-                  Step into a thoughtfully designed thematic café inspired by
-                  art, creativity, and slow living. Every detail — from the
-                  interior to the menu — is carefully curavted to create a
-                  unique atmosphere where guests can truly disconnect from the
-                  rush of everyday life. The space combines warm lighting,
-                  natural materials, and subtle artistic elements that reflect
-                  the café’s concept. Each area is designed for a different
-                  mood: cozy nooks with velvet armchairs offer a sanctuary for
-                  quiet reflection or deep work, while open, light-filled spaces
-                  invite conversation and shared inspiration. The air is always
-                  filled with the comforting aroma of freshly roasted beans and
-                  the soft backdrop of ambient music. Our menu is an extension
-                  of this artistic vision, featuring seasonal, locally sourced
-                  ingredients transformed into dishes that are as visually
-                  stunning as they are delicious. Here, coffee is not just a
-                  drink, but a daily ritual that invites you to pause and find
-                  beauty in the present moment.
+                  {cafe.description}
                 </article>
                 <button
                   className={styles.cafe__viewAll}
@@ -156,14 +151,18 @@ export const CafePage = () => {
           </section>
         )}
 
-        {isLoading ? <CafeMenuSkeleton /> : <CafeMenu />}
+        {cafe.loading ? <CafeMenuSkeleton /> : <CafeMenu menus={cafe.menus} />}
 
         <div className={styles.cafe__reservations}>
           <Details isModifiedDetails={true} />
           <button className={styles.cafe__apply}>Book</button>
         </div>
 
-        {isLoading ? <CafeReviewsSkeleton /> : <CafeReviews />}
+        {cafe.loading ? (
+          <CafeReviewsSkeleton />
+        ) : (
+          <CafeReviews reviews={cafe.reviews} cafeId={cafe.id} />
+        )}
       </div>
     </div>
   );

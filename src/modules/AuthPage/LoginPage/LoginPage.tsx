@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, Navigate, replace } from 'react-router-dom';
+import { Link, Navigate, replace, useLocation } from 'react-router-dom';
 
 import classNames from 'classnames';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -11,8 +11,13 @@ import { LoginType } from '../../../shared/types/LoginType';
 
 //eslint-disable-next-line
 import ErrorIcon from '../../../assets/icons/form-icons-validation/error.svg';
+import { useAppDispatch, useAppSelector } from '../../../store/hooks';
+import { loginUser } from '../../../store/UsersSlice';
 
 export const LoginPage = () => {
+  const location = useLocation();
+  const dispatch = useAppDispatch();
+
   const {
     register,
     handleSubmit,
@@ -21,11 +26,13 @@ export const LoginPage = () => {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const onSubmit = async (data: LoginType) => {
+    dispatch(loginUser({ email: data.email, password: data.password }));
+
     setIsSuccess(true);
   };
 
   if (isSuccess) {
-    return <Navigate to="/search" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return (
@@ -105,7 +112,7 @@ export const LoginPage = () => {
                   className={classNames(`${styles.login__input}`, {
                     [styles.login__inputError]: errors.password,
                   })}
-                  type="password"
+                  type="text"
                   id="password"
                   placeholder="Type here"
                   autoComplete="current-password"

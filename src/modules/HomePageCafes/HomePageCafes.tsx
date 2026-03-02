@@ -24,6 +24,7 @@ import { getPageNumber } from './utils/getPageNumber';
 import { useSearchParams } from 'react-router-dom';
 import { getVisiblePages } from './utils/getVisiblePages';
 import { handlePageChange } from './utils/handlePageChange';
+//eslint-disable-next-line
 
 export const HomePageCafes = () => {
   const [filters, setFilters] = useState<FiltersType>({});

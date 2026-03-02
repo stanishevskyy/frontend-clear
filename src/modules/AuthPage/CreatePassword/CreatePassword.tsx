@@ -14,6 +14,9 @@ import ErrorIcon from '../../../assets/icons/form-icons-validation/error.svg';
 import WarningIcon from '../../../assets/icons/form-icons-validation/warning.svg';
 import CheckIcon from '../../../assets/icons/form-icons-validation/check.svg';
 import CrossIcon from '../../../assets/icons/form-icons-validation/cross.svg';
+import { useAppDispatch } from '../../../store/hooks';
+import { setPassword } from '../../../store/registrationSlice';
+import { Navigate } from 'react-router-dom';
 
 export const CreatePassword = () => {
   const [isDescriptionOpen, setIsDescriptionOpen] = useState(false);
@@ -28,6 +31,10 @@ export const CreatePassword = () => {
     hasSpecialCharacter: false,
   });
   const [isError, setIsError] = useState(false);
+
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [isBack, setIsBack] = useState(false);
+  const dispatch = useAppDispatch();
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.currentTarget.value;
@@ -87,8 +94,19 @@ export const CreatePassword = () => {
       return;
     }
 
+    dispatch(setPassword(data.password));
+
     setIsError(false);
+    setIsSuccess(true);
   };
+
+  if (isBack) {
+    return <Navigate to="/auth/register/confirm-email" replace />;
+  }
+
+  if (isSuccess) {
+    return <Navigate to="/auth/register/create-user" replace />;
+  }
 
   return (
     <AnimatePresence mode="wait">
@@ -230,7 +248,10 @@ export const CreatePassword = () => {
               </fieldset>
 
               <fieldset className={styles.password__buttons}>
-                <button className={styles.password__buttonSecondary}>
+                <button
+                  className={styles.password__buttonSecondary}
+                  onClick={() => setIsBack(true)}
+                >
                   Back
                 </button>
                 <button className={styles.password__buttonPrimary}>
