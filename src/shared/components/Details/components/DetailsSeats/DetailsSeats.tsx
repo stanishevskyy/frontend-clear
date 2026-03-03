@@ -3,16 +3,25 @@ import React from 'react';
 import classNames from 'classnames';
 
 import styles from './DetailsSeats.module.scss';
+import { useAppDispatch, useAppSelector } from '../../../../../store/hooks';
+import { setSeats } from '../../../../../store/tableReservationSlice';
 
 type Props = {
+  // seats: number | null;
+  // setSeats: React.Dispatch<React.SetStateAction<number | null>>;
   isSeatsOpen: boolean;
   setIsSeatsOpen: (value: boolean) => void;
 };
 
 export const DetailsSeats: React.FC<Props> = ({
+  // seats,
+  // setSeats,
   isSeatsOpen,
   setIsSeatsOpen,
 }) => {
+  const tableReservation = useAppSelector(state => state.tableReservation);
+  const dispatch = useAppDispatch();
+
   return (
     <div className={styles.seats}>
       <p className={styles.seats__title} id="seats-label">
@@ -29,7 +38,9 @@ export const DetailsSeats: React.FC<Props> = ({
         aria-expanded={isSeatsOpen}
         aria-controls="seats-options"
       >
-        1 seat
+        {/* {seats ? `${seats} seat` : `1 seat`}
+         */}
+        {`${tableReservation.seats} seat`}
         <span
           className={classNames(`${styles.seats__icon}`, {
             [styles.seats__iconActive]: isSeatsOpen,
@@ -45,17 +56,30 @@ export const DetailsSeats: React.FC<Props> = ({
         role="radiogroup"
         aria-labelledby="seats-label"
       >
-        {['1 seat', '2 seat', '3 seat'].map(seats => (
-          <label key={seats} className={styles.seats__label}>
-            <input
-              type="radio"
-              name="seats"
-              className={styles.seats__radio}
-              value={seats}
-            />
-            {seats}
-          </label>
-        ))}
+        {['1 seat', '2 seat', '3 seat'].map(seat => {
+          const seatNumber = parseInt(seat);
+
+          return (
+            <label key={seat} className={styles.seats__label}>
+              <input
+                type="radio"
+                name="seats"
+                checked={tableReservation.seats === seatNumber}
+                className={styles.seats__radio}
+                value={seat}
+                // onChange={() => {
+                //   setSeats(+seat.slice(0, 1));
+                //   setIsSeatsOpen(false);
+                // }}
+                onChange={() => {
+                  dispatch(setSeats(seatNumber));
+                  setIsSeatsOpen(false);
+                }}
+              />
+              {seat}
+            </label>
+          );
+        })}
       </div>
     </div>
   );

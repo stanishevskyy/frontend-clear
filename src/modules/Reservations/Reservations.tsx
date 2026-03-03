@@ -12,10 +12,14 @@ import { CancelDetails } from './components/CancelDetails';
 import { CheckStage } from './components/CheckStage';
 //eslint-disable-next-line
 import { ReservationsSkeleton } from '../../shared/components/ReservationsSkeleton';
+import { useAppSelector } from '../../store/hooks';
 
 export const Reservations: React.FC = () => {
   const [openDetails, setOpenDetails] = useState<DetailsType>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [cafeId, setCafeId] = useState<number | null>(null);
+
+  const cafe = useAppSelector(state => state.cafeDetails); // for details
 
   useEffect(() => {
     setTimeout(() => {
@@ -31,6 +35,7 @@ export const Reservations: React.FC = () => {
           <ReservationsSkeleton />
         ) : (
           <ReservationCard
+            setCafeId={setCafeId}
             onOpenDetails={() => setOpenDetails('details')}
             onOpenCancelConfirm={() => setOpenDetails('cancelConfirm')}
             onOpenCancelDetails={() => setOpenDetails('cancelDetails')}
@@ -59,8 +64,9 @@ export const Reservations: React.FC = () => {
                 damping: 22,
               }}
             >
-              {openDetails === 'details' && (
+              {openDetails === 'details' && cafeId && (
                 <Details
+                  cafe={cafe}
                   onClose={() => setOpenDetails(null)}
                   isModifiedDetails={false}
                 />

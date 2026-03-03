@@ -20,6 +20,7 @@ import SeatIcon from '../../../../assets/icons/reservations-icons/seat-icon.svg'
 import { DetailsType } from '../../../../shared/types/DetailsType';
 
 type Props = {
+  setCafeId: React.Dispatch<React.SetStateAction<number | null>>;
   onOpenDetails: (value: React.SetStateAction<DetailsType>) => void;
   onOpenCancelConfirm: (value: React.SetStateAction<DetailsType>) => void;
   onOpenCancelDetails: (value: React.SetStateAction<DetailsType>) => void;
@@ -27,6 +28,7 @@ type Props = {
 };
 
 export const ReservationCard: React.FC<Props> = ({
+  setCafeId,
   onOpenDetails,
   onOpenCancelConfirm,
   // onOpenCancelDetails,
@@ -119,7 +121,10 @@ export const ReservationCard: React.FC<Props> = ({
             type="button"
             className={styles.reserv__button}
             aria-haspopup="dialog"
-            onClick={() => onOpenDetails('details')}
+            onClick={() => {
+              onOpenDetails('details');
+              setCafeId(1);
+            }}
           >
             Change details
           </button>

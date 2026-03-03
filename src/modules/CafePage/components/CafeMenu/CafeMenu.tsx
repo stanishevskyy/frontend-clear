@@ -5,18 +5,16 @@ import styles from './CafeMenu.module.scss';
 import { CafeCardMenu } from '../CafeCardMenu';
 
 import ArrowIcon from '../../../../assets/icons/menu-icons/arrow-icon.svg';
-
 //eslint-disable-next-line
-import { Menu } from '../../../../shared/types/serviceTypes/example-cafe-details.type';
+import { Cafe } from '../../../../shared/types/serviceTypes/example-cafe-details.type';
+import { LoadingState } from '../../../../store/cafeDetailsSlice';
 import React from 'react';
 
 type Props = {
-  menus: Menu[];
+  cafe: Cafe & LoadingState;
 };
 
-export const CafeMenu: React.FC<Props> = ({ menus }) => {
-  const preparedMenus = menus.flatMap(menu => menu.items).slice(0, 6);
-
+export const CafeMenu: React.FC<Props> = ({ cafe }) => {
   return (
     <section className={styles.cardContainer}>
       <div className={styles.cardContainer__wrapper}>
@@ -27,7 +25,11 @@ export const CafeMenu: React.FC<Props> = ({ menus }) => {
           </p>
         </div>
 
-        <Link to="/cafeId/menu" className={styles.cardContainer__btnWrapper}>
+        <Link
+          // to="/cafeName/cafeId/menu"
+          to={`/${cafe.name}/${cafe.id}/menu`}
+          className={styles.cardContainer__btnWrapper}
+        >
           <p className={styles.cardContainer__btnInfo}>See all</p>
           <img
             src={ArrowIcon}
@@ -37,16 +39,12 @@ export const CafeMenu: React.FC<Props> = ({ menus }) => {
         </Link>
       </div>
       <div className={styles.cardContainer__cards}>
-        {/* <CafeCardMenu />
         <CafeCardMenu />
         <CafeCardMenu />
         <CafeCardMenu />
         <CafeCardMenu />
-        <CafeCardMenu /> */}
-
-        {preparedMenus.map(menu => (
-          <CafeCardMenu key={menu.id} menu={menu} />
-        ))}
+        <CafeCardMenu />
+        <CafeCardMenu />
       </div>
     </section>
   );

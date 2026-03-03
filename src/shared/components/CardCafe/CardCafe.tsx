@@ -7,13 +7,17 @@ import LoactionIcon from '../../../assets/icons/cart-icons/location-pin-icon.svg
 import ClockIcon from '../../../assets/icons/cart-icons/clock-icon.svg';
 import FavoritesIcon from '../../../assets/icons/cart-icons/favorites-icon.svg';
 import BinIcon from '../../../assets/icons/cafe-icons/bin-icon.svg';
-import React, { useState } from 'react';
+import React from 'react';
 
 import { ExampleCafeType } from '../../types/serviceTypes/example-cafe.type';
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import { OpeningHoursType } from '../../types/serviceTypes/opening-hours.type';
 import { History } from '../../types/serviceTypes/example-user-details.type';
 import { addToHistory } from '../../../store/UsersSlice';
+import {
+  addFavoritesProduct,
+  deleteFavoritesProduct,
+} from '../../../store/favoritesSlice';
 
 type Props = {
   isFavoritesOpen?: boolean;
@@ -152,6 +156,9 @@ export const CardCafe: React.FC<Props> = ({
             <button
               className={styles.cardCafe__deleteBtn}
               aria-label="Remove Black Honey from favorites"
+              onClick={() =>
+                dispatch(deleteFavoritesProduct(cafe?.id as number))
+              }
             >
               <img
                 src={BinIcon}
@@ -164,6 +171,7 @@ export const CardCafe: React.FC<Props> = ({
             <button
               className={styles.cardCafe__favoriteBtn}
               aria-label="Add Black Honey to favorites"
+              onClick={() => dispatch(addFavoritesProduct(cafe!))}
             >
               <img
                 src={FavoritesIcon}

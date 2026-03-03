@@ -1,18 +1,25 @@
-import { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './Calendar.module.scss';
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
 import ArroLeft from '../../../assets/icons/calendar-icons/arrow-left.svg';
 import ArroRigth from '../../../assets/icons/calendar-icons/arrow-right.svg';
+import { useAppDispatch } from '../../../store/hooks';
+import { setDate } from '../../../store/tableReservationSlice';
 
-export default function Calendar() {
+type Props = {
+  // setDate: React.Dispatch<React.SetStateAction<string>>;
+};
+
+export const Calendar: React.FC<Props> = ({}) => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
 
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
   const today = new Date();
+  const dispatch = useAppDispatch();
 
   // Перший день місяця (0 = Sunday)
   const firstDayOfMonth = new Date(year, month, 1).getDay();
@@ -43,6 +50,17 @@ export default function Calendar() {
 
   const prevMonth = () => setCurrentDate(new Date(year, month - 1, 1));
   const nextMonth = () => setCurrentDate(new Date(year, month + 1, 1));
+
+  useEffect(() => {
+    // Формуємо дату у форматі YYYY-MM-DD
+    const formattedMonth = String(month + 1).padStart(2, '0'); // місяць 01-12
+    const formattedDay = String(today.getDate()).padStart(2, '0'); // день 01-31
+
+    const formattedDate = `${year}-${formattedMonth}-${formattedDay}`;
+
+    // setDate(formattedDate); // зберігаємо у батьківський state
+    dispatch(setDate(formattedDate));
+  }, []);
 
   return (
     <div className={styles.calendar}>
@@ -94,6 +112,16 @@ export default function Calendar() {
               onClick={() => {
                 if (!isNextMonth) {
                   setSelectedDay(cell.day);
+
+                  // Формуємо дату у форматі YYYY-MM-DD
+                  const formattedMonth = String(month + 1).padStart(2, '0'); // місяць 01-12
+                  const formattedDay = String(cell.day).padStart(2, '0'); // день 01-31
+
+                  const formattedDate = `${year}-${formattedMonth}-${formattedDay}`;
+
+                  // setDate(formattedDate); // зберігаємо у батьківський state
+
+                  dispatch(setDate(formattedDate));
                 }
               }}
             >
@@ -104,4 +132,4 @@ export default function Calendar() {
       </div>
     </div>
   );
-}
+};

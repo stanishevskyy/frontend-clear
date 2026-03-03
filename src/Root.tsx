@@ -36,7 +36,7 @@ export const Root = () => {
             <Route index element={<HomePageCafes />} />
 
             <Route path=":slug/:slug" element={<CafePage />} />
-            <Route path=":slug/menu" element={<HomePageMenu />} />
+            <Route path=":slug/:slug/menu" element={<HomePageMenu />} />
             <Route path="home" element={<Navigate to="/" replace />} />
 
             <Route path="about-us" element={<AboutUsPage />} />

@@ -4,12 +4,16 @@ import { CafesSlice } from './cafesSlice';
 import { CafeDetailsSlice } from './cafeDetailsSlice';
 import { registrationSlice } from './registrationSlice';
 import { usersSlice } from './UsersSlice';
+import { favoritesSlice } from './favoritesSlice';
+import { tableReservationSlice } from './tableReservationSlice';
 
 const rootReducer = combineSlices(
   CafesSlice,
   CafeDetailsSlice,
   registrationSlice,
   usersSlice,
+  favoritesSlice,
+  tableReservationSlice,
 );
 
 export const store = configureStore({

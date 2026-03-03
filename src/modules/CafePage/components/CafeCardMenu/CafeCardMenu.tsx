@@ -7,17 +7,11 @@ import DishTablet from '../../../../assets/images/cafe-images/dish-image/dish-im
 //eslint-disable-next-line
 import DishTabletDesktop from '../../../../assets/images/cafe-images/dish-image/dish-image-desktop.png';
 //eslint-disable-next-line
-import { Menu } from '../../../../shared/types/serviceTypes/example-cafe-details.type';
-import React from 'react';
 
-type Props = {
-  menu: Menu;
-};
-
-export const CafeCardMenu: React.FC<Props> = ({ menu }) => {
+export const CafeCardMenu = () => {
   return (
     <article className={styles.menu}>
-      {/* <picture>
+      <picture>
         <source media="(min-width: 639px)" srcSet={DishTablet} />
         <source media="(min-width: 1023px)" srcSet={DishTabletDesktop} />
 
@@ -27,10 +21,9 @@ export const CafeCardMenu: React.FC<Props> = ({ menu }) => {
           src={DishMobile}
           alt="Menu image"
         />
-      </picture> */}
-      <img src={menu.image_url} alt="" className={styles.card__image} />
+      </picture>
 
-      <p className={styles.menu__dish}>{menu.name}</p>
+      <p className={styles.menu__dish}>Coffe</p>
     </article>
   );
 };

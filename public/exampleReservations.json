@@ -1,0 +1,107 @@
+[
+  {
+    "reservation": {
+      "reservation_id": "RES-20260315-001",
+      "date": "2026-03-15",
+      "time": "19:00",
+      "guests_count": 2,
+      "table_number": 5,
+      "status": "confirmed"
+    },
+    "customer": {
+      "customer_id": "CUST-2045",
+      "first_name": "Олена",
+      "last_name": "Коваль",
+      "phone": "+380671112233",
+      "email": "olena.koval@email.com",
+      "reservation_ids": ["RES-20260315-001"]
+    },
+    "preorder": {
+      "items": [
+        {
+          "item_id": "DISH-010",
+          "name": "Паста Карбонара",
+          "quantity": 2,
+          "price": 320
+        }
+      ],
+      "total_amount": 640,
+      "currency": "UAH"
+    },
+    "notes": "Романтична вечеря"
+  },
+  {
+    "reservation": {
+      "reservation_id": "RES-20260320-002",
+      "date": "2026-03-20",
+      "time": "18:00",
+      "guests_count": 6,
+      "table_number": 14,
+      "status": "pending"
+    },
+    "customer": {
+      "customer_id": "CUST-3098",
+      "first_name": "Максим",
+      "last_name": "Бондаренко",
+      "phone": "+380931234567",
+      "email": "maks.bond@email.com",
+      "reservation_ids": ["RES-20260320-002"]
+    },
+    "preorder": {
+      "items": [
+        {
+          "item_id": "DISH-021",
+          "name": "Стейк Рібай",
+          "quantity": 3,
+          "price": 850
+        },
+        {
+          "item_id": "DRINK-011",
+          "name": "Червоне вино",
+          "quantity": 2,
+          "price": 1200
+        }
+      ],
+      "total_amount": 4950,
+      "currency": "UAH"
+    },
+    "notes": "Ділова зустріч"
+  },
+  {
+    "reservation": {
+      "reservation_id": "RES-20260325-003",
+      "date": "2026-03-25",
+      "time": "20:00",
+      "guests_count": 3,
+      "table_number": 8,
+      "status": "confirmed"
+    },
+    "customer": {
+      "customer_id": "CUST-4120",
+      "first_name": "Андрій",
+      "last_name": "Шевченко",
+      "phone": "+380991112244",
+      "email": "andrii.shev@email.com",
+      "reservation_ids": ["RES-20260325-003"]
+    },
+    "preorder": {
+      "items": [
+        {
+          "item_id": "DISH-030",
+          "name": "Лосось гриль",
+          "quantity": 3,
+          "price": 540
+        },
+        {
+          "item_id": "DRINK-020",
+          "name": "Мохіто",
+          "quantity": 3,
+          "price": 210
+        }
+      ],
+      "total_amount": 2250,
+      "currency": "UAH"
+    },
+    "notes": "Святкування річниці"
+  }
+]

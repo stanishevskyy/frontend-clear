@@ -1,5 +1,5 @@
 /* =========================================
-   Cafe Types (Frontend) – готовий файл
+   Cafe Types (Frontend) – оновлений файл
    ========================================= */
 
 /* ---------- Base Types ---------- */
@@ -18,24 +18,27 @@ export interface City {
   name: string;
 }
 
-/* ---------- Table Availability ---------- */
+/* ---------- Table Slots (для available_tables) ---------- */
 
-export interface TableAvailability {
-  year: number;
-  month: number;
-  day: number;
+export interface TableSlot {
   start_time: TimeString;
   end_time: TimeString;
-  is_available: boolean;
 }
 
-/* ---------- Table ---------- */
+/* ---------- Available Table (для бронювання) ---------- */
 
-export interface Table {
+export interface AvailableTable {
   id: ID;
   name: string;
   seats: number;
-  availability: TableAvailability[];
+  available_slots: TableSlot[];
+}
+
+/* ---------- Available Tables по даті ---------- */
+
+export interface AvailableTablesDay {
+  date: string; // "2026-03-03"
+  tables: AvailableTable[];
 }
 
 /* ---------- Opening Hours ---------- */
@@ -47,7 +50,6 @@ export interface OpeningHour {
   open_time: ISOTimeString;
   close_time: ISOTimeString;
   is_open: boolean;
-  tables: Table[];
 }
 
 /* ---------- Menu ---------- */
@@ -62,6 +64,7 @@ export interface MenuItem {
     id: ID;
     name: string;
   };
+  portion?: string; // нове поле, наприклад "1 portion / 350g"
 }
 
 export interface Menu {
@@ -152,4 +155,7 @@ export interface Cafe {
   opening_hours: OpeningHour[];
   menus: Menu[];
   reviews: Reviews[];
+
+  // нове поле для доступних столів на конкретні дати
+  available_tables?: AvailableTablesDay[];
 }

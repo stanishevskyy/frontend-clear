@@ -151,10 +151,10 @@ export const CafePage = () => {
           </section>
         )}
 
-        {cafe.loading ? <CafeMenuSkeleton /> : <CafeMenu menus={cafe.menus} />}
+        {cafe.loading ? <CafeMenuSkeleton /> : <CafeMenu cafe={cafe} />}
 
         <div className={styles.cafe__reservations}>
-          <Details isModifiedDetails={true} />
+          <Details isModifiedDetails={true} cafe={cafe} />
           <button className={styles.cafe__apply}>Book</button>
         </div>
 

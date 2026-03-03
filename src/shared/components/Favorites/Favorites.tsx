@@ -8,6 +8,7 @@ import { CardCafe } from '../CardCafe';
 //eslint-disable-next-line
 import CloseFavourites from '../../../assets/icons/favourites-icons/close-favourites-icon.svg';
 import { NotFavoritesYet } from './components/NotFavoritesYet';
+import { useAppSelector } from '../../../store/hooks';
 
 type Props = {
   isFavoritesOpen: boolean;
@@ -29,6 +30,8 @@ export const Favorites: React.FC<Props> = ({
       document.body.style.overflow = '';
     };
   }, [isFavoritesOpen]);
+
+  const favorites = useAppSelector(state => state.favorites);
 
   return (
     <div
@@ -57,31 +60,15 @@ export const Favorites: React.FC<Props> = ({
           </button>
         </div>
 
-        {false ? (
+        {favorites.length === 0 ? (
           <NotFavoritesYet />
         ) : (
           <div className={styles.favourites__gridLayout}>
-            <div className={styles.favourites__cafe}>
-              <CardCafe isFavoritesOpen={isFavoritesOpen} />
-            </div>
-            <div className={styles.favourites__cafe}>
-              <CardCafe isFavoritesOpen={isFavoritesOpen} />
-            </div>
-            <div className={styles.favourites__cafe}>
-              <CardCafe isFavoritesOpen={isFavoritesOpen} />
-            </div>
-            <div className={styles.favourites__cafe}>
-              <CardCafe isFavoritesOpen={isFavoritesOpen} />
-            </div>
-            <div className={styles.favourites__cafe}>
-              <CardCafe isFavoritesOpen={isFavoritesOpen} />
-            </div>
-            <div className={styles.favourites__cafe}>
-              <CardCafe isFavoritesOpen={isFavoritesOpen} />
-            </div>
-            <div className={styles.favourites__cafe}>
-              <CardCafe isFavoritesOpen={isFavoritesOpen} />
-            </div>
+            {favorites.map(favorite => (
+              <div className={styles.favourites__cafe} key={favorite.id}>
+                <CardCafe isFavoritesOpen={isFavoritesOpen} cafe={favorite} />
+              </div>
+            ))}
           </div>
         )}
       </div>

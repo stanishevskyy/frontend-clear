@@ -87,7 +87,7 @@ export const HomePageMenu = () => {
           className={styles.searchPage__pagination}
           aria-label="Pagination navigation"
         >
-          <Pagination />
+          {/* <Pagination /> */}
         </nav>
 
         <button

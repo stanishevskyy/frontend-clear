@@ -12,68 +12,61 @@
       "cafe_id": 1,
       "open_time": "08:00:00.000Z",
       "close_time": "22:00:00.000Z",
-      "is_open": true,
+      "is_open": true
+    }
+  ],
+  "available_tables": [
+    {
+      "date": "2026-03-03",
       "tables": [
         {
           "id": 1,
           "name": "Table 1",
-          "seats": 4,
-          "availability": [
-            {
-              "year": 2026,
-              "month": 3,
-              "day": 1,
-              "start_time": "08:00",
-              "end_time": "09:00",
-              "is_available": true
-            },
-            {
-              "year": 2026,
-              "month": 3,
-              "day": 1,
-              "start_time": "09:00",
-              "end_time": "10:00",
-              "is_available": false
-            },
-            {
-              "year": 2026,
-              "month": 3,
-              "day": 1,
-              "start_time": "10:00",
-              "end_time": "11:00",
-              "is_available": true
-            }
+          "seats": 1,
+          "available_slots": [
+            { "start_time": "08:00", "end_time": "09:00" },
+            { "start_time": "10:00", "end_time": "11:00" },
+            { "start_time": "14:00", "end_time": "15:00" }
           ]
         },
         {
           "id": 2,
           "name": "Table 2",
           "seats": 2,
-          "availability": [
-            {
-              "year": 2026,
-              "month": 3,
-              "day": 1,
-              "start_time": "08:00",
-              "end_time": "09:00",
-              "is_available": false
-            },
-            {
-              "year": 2026,
-              "month": 3,
-              "day": 1,
-              "start_time": "09:00",
-              "end_time": "10:00",
-              "is_available": true
-            },
-            {
-              "year": 2026,
-              "month": 3,
-              "day": 1,
-              "start_time": "10:00",
-              "end_time": "11:00",
-              "is_available": true
-            }
+          "available_slots": [
+            { "start_time": "09:00", "end_time": "10:00" },
+            { "start_time": "11:00", "end_time": "12:00" },
+            { "start_time": "15:00", "end_time": "16:00" }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Table 3",
+          "seats": 3,
+          "available_slots": [
+            { "start_time": "08:00", "end_time": "09:30" },
+            { "start_time": "12:00", "end_time": "13:00" },
+            { "start_time": "16:00", "end_time": "17:00" }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Table 4",
+          "seats": 3,
+          "available_slots": [
+            { "start_time": "10:00", "end_time": "11:30" },
+            { "start_time": "13:00", "end_time": "14:00" },
+            { "start_time": "17:00", "end_time": "18:00" }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Table 5",
+          "seats": 1,
+          "available_slots": [
+            { "start_time": "09:00", "end_time": "10:00" },
+            { "start_time": "12:00", "end_time": "13:00" },
+            { "start_time": "15:00", "end_time": "16:00" }
           ]
         }
       ]
@@ -91,6 +84,7 @@
           "id": 1,
           "name": "Vegan Pancakes",
           "price": 120,
+          "portion": "1 portion / 350g",
           "image_url": "https://images.unsplash.com/photo-1525351484163-7529414344d8",
           "menu_id": 1
         },
@@ -98,12 +92,12 @@
           "id": 2,
           "name": "Cappuccino",
           "price": 50,
+          "portion": "1 portion / 350g",
           "image_url": "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
           "menu_id": 1
         }
       ]
     },
-
     {
       "id": 2,
       "name": "Lunch Menu",
@@ -115,6 +109,7 @@
           "id": 3,
           "name": "Vegan Salad",
           "price": 90,
+          "portion": "1 portion / 350g",
           "image_url": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe",
           "menu_id": 2
         },
@@ -122,12 +117,12 @@
           "id": 4,
           "name": "Espresso",
           "price": 40,
+          "portion": "1 portion / 350g",
           "image_url": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a",
           "menu_id": 2
         }
       ]
     },
-
     {
       "id": 3,
       "name": "Dessert Menu",
@@ -139,6 +134,7 @@
           "id": 5,
           "name": "Chocolate Brownie",
           "price": 85,
+          "portion": "1 portion / 350g",
           "image_url": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52",
           "menu_id": 3
         },
@@ -146,12 +142,12 @@
           "id": 6,
           "name": "Cheesecake",
           "price": 110,
+          "portion": "1 portion / 350g",
           "image_url": "https://images.unsplash.com/photo-1563805042-7684c019e1cb",
           "menu_id": 3
         }
       ]
     },
-
     {
       "id": 4,
       "name": "Drinks Menu",
@@ -163,6 +159,7 @@
           "id": 7,
           "name": "Matcha Latte",
           "price": 95,
+          "portion": "1 portion / 350g",
           "image_url": "https://images.unsplash.com/photo-1515823064-d6e0c04616a7",
           "menu_id": 4
         },
@@ -170,6 +167,7 @@
           "id": 8,
           "name": "Fresh Orange Juice",
           "price": 70,
+          "portion": "1 portion / 350g",
           "image_url": "https://images.unsplash.com/photo-1553530666-ba11a7da3888",
           "menu_id": 4
         }
